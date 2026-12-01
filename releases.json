@@ -138,18 +138,18 @@
   "manuals": {
     "prod": {
       "name": "EFA バイリンガルDAISY図書 制作マニュアル",
-      "filename": "EFAManual_PROD_v3_17.docx",
-      "version": "3.17",
-      "set_filename": "EFAManual_PROD_Set_v3_17.zip",
-      "set_download_url": "https://drive.usercontent.google.com/download?id=1RyK-NBfPv9Eqdb5BdKWN5REn-JB9B8Zj&export=download&confirm=t",
+      "filename": "EFAManual_PROD_v3_18.docx",
+      "version": "3.18",
+      "set_filename": "EFAManual_PROD_Set_v3_18.zip",
+      "set_download_url": "https://drive.usercontent.google.com/download?id=1a62jHFSHydjgA9s2UJEWETSyTkO41Bnw&export=download&confirm=t",
       "folder_url": "https://drive.google.com/drive/folders/1c6fu1-fAN9OY7-RLYvMuy-0fBE4XlTF4",
       "tts_report": {
         "filename": "TTS_ReportForm_v1_2.docx",
         "download_url": "https://drive.usercontent.google.com/download?id=1VbTAqeF0zR1S1skoETW7jmLCOAnj3M7O&export=download&confirm=t"
       },
       "start_guide": {
-        "filename": "EFAGuide_StartUp_v1_1.pdf",
-        "download_url": "https://drive.usercontent.google.com/download?id=1wxZnZ-g3lJOutVpTZgg04MxhVUNbm0-I&export=download&confirm=t"
+        "filename": "EFAGuide_StartUp_v1_2.pdf",
+        "download_url": "https://drive.usercontent.google.com/download?id=1UjqGVNX4WyHXO_gJwIWYAH-WZIUh35Qw&export=download&confirm=t"
       }
     }
   }
