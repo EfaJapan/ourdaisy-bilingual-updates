@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-01 14:46",
+  "updated": "2026-12-01 16:31",
   "apps": {
     "translator": {
       "name": "EFA Translator",
       "filename": "EFATranslator_v1_2_48.zip",
       "version": "1.2.48",
-      "size_kb": 80,
-      "updated": "2026-11-24",
-      "download_url": "https://drive.usercontent.google.com/download?id=1b8vVKvs1j-NMO7e97tDZ79tzbdLlfus2&export=download&confirm=t",
+      "size_kb": 20343,
+      "updated": "2026-12-01",
+      "download_url": "https://drive.usercontent.google.com/download?id=1jhezUP1hEIxQ63NxYfTUpG5QE-oRhtPA&export=download&confirm=t",
       "folder_url": "https://drive.google.com/drive/folders/1vF6Fk4H_6YUgppnV2RICaH2MALhxZiU3",
       "changelog": {
         "new_features": [
@@ -54,9 +54,9 @@
       "name": "EFA OurDAISY Bilingual",
       "filename": "EFAOurDaisyBilingual_v3_6_84.zip",
       "version": "3.6.84",
-      "size_kb": 533,
-      "updated": "2026-11-28",
-      "download_url": "https://drive.usercontent.google.com/download?id=1tYOpGuYiDKUxNkA64X4yt4I-jJp-pJ--&export=download&confirm=t",
+      "size_kb": 31254,
+      "updated": "2026-12-01",
+      "download_url": "https://drive.usercontent.google.com/download?id=1-fvvwapuE0LqfNzl8CDqxa40IUqJ4bRh&export=download&confirm=t",
       "folder_url": "https://drive.google.com/drive/folders/1vF6Fk4H_6YUgppnV2RICaH2MALhxZiU3",
       "changelog": {
         "new_features": [
@@ -141,7 +141,7 @@
       "filename": "EFAManual_PROD_v3_17.docx",
       "version": "3.17",
       "set_filename": "EFAManual_PROD_Set_v3_17.zip",
-      "set_download_url": "https://drive.usercontent.google.com/download?id=1lBs4eCd6bcY_6ZXhOS3_3y5JrkGuyZb6&export=download&confirm=t",
+      "set_download_url": "https://drive.usercontent.google.com/download?id=1RyK-NBfPv9Eqdb5BdKWN5REn-JB9B8Zj&export=download&confirm=t",
       "folder_url": "https://drive.google.com/drive/folders/1c6fu1-fAN9OY7-RLYvMuy-0fBE4XlTF4",
       "tts_report": {
         "filename": "TTS_ReportForm_v1_2.docx",
