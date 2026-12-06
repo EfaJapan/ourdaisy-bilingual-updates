@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 00:36",
+  "updated": "2026-12-07 07:10",
   "apps": {
     "translator": {
       "name": "EFA Translator",
@@ -52,16 +52,18 @@
     },
     "daisy": {
       "name": "EFA OurDAISY Bilingual",
-      "filename": "EFAOurDaisyBilingual_v3_6_85.zip",
-      "version": "3.6.85",
-      "size_kb": 31259,
-      "updated": "2026-12-03",
-      "download_url": "https://drive.usercontent.google.com/download?id=1ykhsWx9F2FK0wbAYoQwQroZPJn3hYwLd&export=download&confirm=t",
+      "filename": "EFAOurDaisyBilingual_v3_6_87.zip",
+      "version": "3.6.87",
+      "size_kb": 31265,
+      "updated": "2026-12-07",
+      "download_url": "https://drive.usercontent.google.com/download?id=1bBq9nXvyFkBVS64qcdeFgX4AnKp5wMBt&export=download&confirm=t",
       "folder_url": "https://drive.google.com/drive/folders/1vF6Fk4H_6YUgppnV2RICaH2MALhxZiU3",
       "changelog": {
         "new_features": [
-          "書籍情報のページに「原典 / Source」の行を足し、原作のページの URL を載せるようにしました。URL は、Word と同じフォルダにある書誌情報のファイル（Excel の「出典URL」）から、書籍情報入力の「原典URL」に自動で入ります（直せます）。空のときは載せません。",
-          "書籍情報のページに「音声 / Voice: 合成音声（Microsoft Azure）」の行を足しました。",
+          "絵の説明（挿絵の代替テキスト）を、本文に合わせて小さな子どもにも分かる話しことばに整えるようにしました。本文と同じ呼び方・言い方で短くし、元の説明にないことは足しません（AI。担当者IDの設定が要ります）。",
+          "日本語の版（やさしい・標準）でも、絵の説明を日本語で読むようにしました。母語の説明のあとに、やさしい日本語の版はやさしい日本語で、標準日本語の版は標準の日本語で読みます。",
+          "（v3.6.85）書籍情報のページに「原典 / Source」の行を足し、原作のページの URL を載せるようにしました。URL は、Word と同じフォルダにある書誌情報のファイル（Excel の「出典URL」）から、書籍情報入力の「原典URL」に自動で入ります（直せます）。空のときは載せません。",
+          "（v3.6.85）書籍情報のページに「音声 / Voice: 合成音声（Microsoft Azure）」の行を足しました。",
           "（v3.6.79）日本語の版で、ふりがなと違う読み（例：「市場（いちば）」を「しじょう」）になった言葉を自動で見つけ、ふりがなの読みで読み直すようにしました。",
           "（v3.6.77）担当者IDを設定していると、書籍情報の「制作協力」に、その本の作業を担当した人の名前が作業ごとに自動で入り、電子図書に載るようになりました。名前は各自がボランティアフォームで選んだ載せ方のとおりで、ローマ字の姓（大文字）・名の順です（例：YAMADA Hanako）。",
           "（v3.6.73）読書レベルを、母語の本文の語数と1ページの文の数からアプリが自動で数えて決めるようにしました。根拠は画面に表示します。",
@@ -69,6 +71,9 @@
           "（v3.6.70）選んだ言語と原稿の言語がちがうとき、変換の前に確認画面を出すようにしました。"
         ],
         "bug_fixes": [
+          "「とびはねて」「ひきはがし」の「は」を「わ」と読む不具合と、「怒り狂い」を「おこりくるい」と読む不具合を直しました。",
+          "（v3.6.86）Word の母語の文で、空白だけの部分があると、その空白が消えて前後の単語がつながる不具合を直しました。",
+          "（v3.6.86）対象年齢・読書レベルを判定し直すときに、翻訳アプリが作った日本語の説明文が別の内容の説明文に置きかわる不具合を直しました。判定し直すのは対象年齢と読書レベルだけです。",
           "（v3.6.84）やさしい日本語版で、ふりがなの付く言葉のすぐ前に別の漢字の言葉があると、前の言葉を読み飛ばすことがある不具合を直しました（例：「トラが 二十回 狩（か）りを」を「トラが かりを」と読む）。",
           "（v3.6.84）「お腹が空いている」の「空いて」を「あいて」と読む不具合を直しました。",
           "（v3.6.83）標準日本語版で、「…？」「」。」のあとの言葉が、文字のハイライトの途中で分かれる不具合を直しました（例：「わたし」「にも色を…」→「わたしにも」「色を…」）。",
@@ -117,8 +122,9 @@
           "（v3.6.58）ラオス語・クメール語の本で、再生が途中で止まる不具合を修正しました。"
         ],
         "improvements": [
-          "クリエイティブ・コモンズ（許諾情報が「CC」で始まる）の本では、書籍情報のページの「無断の複製・転売・改変を禁止」の文を出さず、「原作は〈ライセンス〉で公開されています。この電子図書は、原作に日本語訳と音声を加えてエファジャパンが制作しました。」を、その本の言葉・英語・日本語で出すようにしました。個別に許諾を得た本は、これまでどおりです。",
-          "書籍情報のページで、ライセンス名（CC BY 4.0 など）の横に、ライセンスの説明のページの URL を付けました。",
+          "「生成するバージョン」に「絵の説明を本文に合わせて整える（AI。日本語の版では日本語でも読む）」を足しました（はじめから入っています）。外すと、元の説明のまま作ります。整えた説明は Word と同じフォルダの _alt_child.json に残り、同じ原稿で作り直すときはそのまま使います。",
+          "（v3.6.85）クリエイティブ・コモンズ（許諾情報が「CC」で始まる）の本では、書籍情報のページの「無断の複製・転売・改変を禁止」の文を出さず、「原作は〈ライセンス〉で公開されています。この電子図書は、原作に日本語訳と音声を加えてエファジャパンが制作しました。」を、その本の言葉・英語・日本語で出すようにしました。個別に許諾を得た本は、これまでどおりです。",
+          "（v3.6.85）書籍情報のページで、ライセンス名（CC BY 4.0 など）の横に、ライセンスの説明のページの URL を付けました。",
           "（v3.6.84）書籍情報の「出版日」がわからないとき（書籍情報や予約確認メールにないとき）は「*」を入れるよう、画面に案内を出しました。「出版日がわからない」にチェックすると「*」が入ります。空のまま進めると、「*」で進めるかを確かめます。",
           "（v3.6.83）言語によって、母語の読み上げの声が日本語より小さく聞こえていたのを直しました。言語ごとに音声の大きさをそろえます（音質・読み上げの時間・文字のハイライトは変わりません）。",
           "（v3.6.81）「ネズミ」の読み上げの調子を自然にしました。",
@@ -142,18 +148,18 @@
   "manuals": {
     "prod": {
       "name": "EFA バイリンガルDAISY図書 制作マニュアル",
-      "filename": "EFAManual_PROD_v3_18.docx",
-      "version": "3.18",
-      "set_filename": "EFAManual_PROD_Set_v3_18.zip",
-      "set_download_url": "https://drive.usercontent.google.com/download?id=124roAJl0quC1vnn_VmIrfeOApJBiJTCd&export=download&confirm=t",
+      "filename": "EFAManual_PROD_v3_20.docx",
+      "version": "3.20",
+      "set_filename": "EFAManual_PROD_Set_v3_20.zip",
+      "set_download_url": "https://drive.usercontent.google.com/download?id=1kLNenvL0oCxVZ55-HSWoNs_s0N2xlSuO&export=download&confirm=t",
       "folder_url": "https://drive.google.com/drive/folders/1c6fu1-fAN9OY7-RLYvMuy-0fBE4XlTF4",
       "tts_report": {
-        "filename": "TTS_ReportForm_v1_2.docx",
-        "download_url": "https://drive.usercontent.google.com/download?id=1VbTAqeF0zR1S1skoETW7jmLCOAnj3M7O&export=download&confirm=t"
+        "filename": "TTS_ReportForm_v1_3.docx",
+        "download_url": "https://drive.usercontent.google.com/download?id=1cYnIymNQmiDE5fB9uxYD6Gs3E4zYkoGd&export=download&confirm=t"
       },
       "start_guide": {
-        "filename": "EFAGuide_StartUp_v1_2.pdf",
-        "download_url": "https://drive.usercontent.google.com/download?id=1UjqGVNX4WyHXO_gJwIWYAH-WZIUh35Qw&export=download&confirm=t"
+        "filename": "EFAGuide_StartUp_v1_3.pdf",
+        "download_url": "https://drive.usercontent.google.com/download?id=1TuVbB51fGZyUSA8PF237UgdKm1uWy21C&export=download&confirm=t"
       }
     }
   }
