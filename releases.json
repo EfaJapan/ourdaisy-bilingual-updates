@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-10 00:36",
+  "updated": "2026-12-10 14:46",
   "apps": {
     "translator": {
       "name": "EFA Translator",
@@ -153,7 +153,7 @@
       "filename": "EFAManual_PROD_v3_22.docx",
       "version": "3.22",
       "set_filename": "EFAManual_PROD_Set_v3_22.zip",
-      "set_download_url": "https://drive.usercontent.google.com/download?id=1em9Md4fC6K2vkg4KMK8cX2Sse3r9qeAd&export=download&confirm=t",
+      "set_download_url": "https://drive.usercontent.google.com/download?id=1-MAC5nCQH9WjZeNmtUhtvfW-cidEh6Cb&export=download&confirm=t",
       "folder_url": "https://drive.google.com/drive/folders/1c6fu1-fAN9OY7-RLYvMuy-0fBE4XlTF4",
       "tts_report": {
         "filename": "TTS_ReportForm_v1_3.docx",
