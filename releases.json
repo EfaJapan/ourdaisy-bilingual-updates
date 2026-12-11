@@ -1,13 +1,13 @@
 {
-  "updated": "2026-12-11 22:56",
+  "updated": "2026-12-11 23:23",
   "apps": {
     "translator": {
       "name": "EFA Translator",
-      "filename": "EFATranslator_v1_2_49.zip",
-      "version": "1.2.49",
-      "size_kb": 20344,
-      "updated": "2026-12-08",
-      "download_url": "https://drive.usercontent.google.com/download?id=1D_aLntMrdl3Nqf8TjneYL7cYZCieB4hS&export=download&confirm=t",
+      "filename": "EFATranslator_v1_2_50.zip",
+      "version": "1.2.50",
+      "size_kb": 17966,
+      "updated": "2026-12-11",
+      "download_url": "https://drive.usercontent.google.com/download?id=1U4CoEfoXIFGT8DMnG-DmzwShOjfkohAF&export=download&confirm=t",
       "folder_url": "https://drive.google.com/drive/folders/1vF6Fk4H_6YUgppnV2RICaH2MALhxZiU3",
       "changelog": {
         "new_features": [
@@ -16,7 +16,8 @@
           "（v1.2.33）対象言語にシンハラ語・スペイン語（ペルー）・ヒンディー語を追加しました。"
         ],
         "bug_fixes": [
-          "日本語の版で、会話（「」）の終わりに「。」が付いて Word に出る問題を直しました（「だめよ。」と → 「だめよ」と）。「？」「！」はそのままです。",
+          "持ち運び版の Python を 3.13.17（電子署名つき）にしました。Windows の「スマート アプリ コントロール」が有効なパソコンで、アプリが起動しない（「アプリケーション制御ポリシーによってこのファイルがブロックされました」と出る）問題を直しました。",
+          "（v1.2.49）日本語の版で、会話（「」）の終わりに「。」が付いて Word に出る問題を直しました（「だめよ。」と → 「だめよ」と）。「？」「！」はそのままです。",
           "（v1.2.48）動物・植物の名前をまちがえて訳すことがある問題を直しました（例：キノボリウオを「ナマズ」、ヒマワリを「ハス」）。翻訳の前に、原文の語がふつう指すものを確かめてから訳語を決めます。",
           "（v1.2.48）やさしい日本語版と標準日本語版で、動物・植物・遊び・人名・地名の訳がちがうことがある問題を直しました。本ごとに訳語を1つに決め、どの版も同じ訳語を使います。",
           "（v1.2.47）やさしい日本語版と標準日本語版で、題や登場人物の名前・呼び方がちがうことがある問題を直しました（例：「ヌヌ」と「ヌーヌー」、「りこうな」と「かしこい」）。短い本でも、翻訳の前に原稿全体から題・名前・呼び方を決め、どの版も同じ言葉を使います。",
@@ -35,6 +36,7 @@
           "（v1.2.34〜35）ページを見出しだけで区切った原稿（ミャンマー語など）で、日本語訳が出ない不具合を修正しました。"
         ],
         "improvements": [
+          "ZIP の中のフォルダの階層を浅くし、深い場所に展開したときに「パスが長すぎます」で展開が止まりにくくしました。",
           "（v1.2.48）決めた訳語の表（原文の語・意味・各版の訳語）を、固有名詞リストのファイル（_proper_nouns.json）に書き出すようにしました。日本語の確認のときに参考にできます。",
           "（v1.2.47）翻訳のあとに、原文とそれぞれの版を自動で見くらべ、題・名前・呼び方のちがい、主語のとりちがえ、生き物の名前の直訳を直すようにしました。直したところは画面の記録に「版の突き合わせ」として出ます。",
           "（v1.2.47）決めた題・名前・呼び方を、固有名詞リストのファイル（_proper_nouns.json）にも書き出すようにしました。日本語の確認のときに参考にできます。",
@@ -53,11 +55,11 @@
     },
     "daisy": {
       "name": "EFA OurDAISY Bilingual",
-      "filename": "EFAOurDaisyBilingual_v3_6_88.zip",
-      "version": "3.6.88",
-      "size_kb": 31266,
-      "updated": "2026-12-08",
-      "download_url": "https://drive.usercontent.google.com/download?id=1gR1zStWhp-orhYDQnBUax0YbyDzqQfQl&export=download&confirm=t",
+      "filename": "EFAOurDaisyBilingual_v3_6_89.zip",
+      "version": "3.6.89",
+      "size_kb": 28738,
+      "updated": "2026-12-11",
+      "download_url": "https://drive.usercontent.google.com/download?id=1gD9m1Y7VPXlvKmASp3Hv1FOHmYBjxna5&export=download&confirm=t",
       "folder_url": "https://drive.google.com/drive/folders/1vF6Fk4H_6YUgppnV2RICaH2MALhxZiU3",
       "changelog": {
         "new_features": [
@@ -72,7 +74,10 @@
           "（v3.6.70）選んだ言語と原稿の言語がちがうとき、変換の前に確認画面を出すようにしました。"
         ],
         "bug_fixes": [
-          "日本語の版で、会話（「」）の終わりに「。」が付いたまま（「だめよ。」と）電子図書になる問題を直しました。Word を読むとき「。」を外し、外した数を変換完了の画面に出します（Word そのものは変えません）。「？」「！」はそのままです。",
+          "持ち運び版の Python を 3.13.17（電子署名つき）にしました。Windows の「スマート アプリ コントロール」が有効なパソコンで、アプリが起動しない（「アプリケーション制御ポリシーによってこのファイルがブロックされました」と出る）問題を直しました。",
+          "絵の説明を整えるとき、うまく整わない絵があると、日本語の版でその絵の日本語の説明が抜けていた問題を直しました（落ちた理由を伝えて頼み直し、それでも整わない絵は元の説明に日本語の訳を付けます）。",
+          "標準日本語のハイライトで、『落花生の｜殻を』のように『の』のあとで割れていたのを、『落花生の殻を』とまとめるようにしました。",
+          "（v3.6.88）日本語の版で、会話（「」）の終わりに「。」が付いたまま（「だめよ。」と）電子図書になる問題を直しました。Word を読むとき「。」を外し、外した数を変換完了の画面に出します（Word そのものは変えません）。「？」「！」はそのままです。",
           "（v3.6.87）「とびはねて」「ひきはがし」の「は」を「わ」と読む不具合と、「怒り狂い」を「おこりくるい」と読む不具合を直しました。",
           "（v3.6.86）Word の母語の文で、空白だけの部分があると、その空白が消えて前後の単語がつながる不具合を直しました。",
           "（v3.6.86）対象年齢・読書レベルを判定し直すときに、翻訳アプリが作った日本語の説明文が別の内容の説明文に置きかわる不具合を直しました。判定し直すのは対象年齢と読書レベルだけです。",
@@ -124,6 +129,8 @@
           "（v3.6.58）ラオス語・クメール語の本で、再生が途中で止まる不具合を修正しました。"
         ],
         "improvements": [
+          "書籍情報ファイル（書籍ID_book_info.json）が Word と同じフォルダにあれば、直接読んで書籍情報に入れるようにしました（翻訳のときに一緒にダウンロードし忘れても、電子図書づくりのときにあれば入ります）。",
+          "ZIP の中のフォルダの階層を浅くし、深い場所に展開したときに「パスが長すぎます」で展開が止まりにくくしました。",
           "（v3.6.87）「生成するバージョン」に「絵の説明を本文に合わせて整える（AI。日本語の版では日本語でも読む）」を足しました（はじめから入っています）。外すと、元の説明のまま作ります。整えた説明は Word と同じフォルダの _alt_child.json に残り、同じ原稿で作り直すときはそのまま使います。",
           "（v3.6.85）クリエイティブ・コモンズ（許諾情報が「CC」で始まる）の本では、書籍情報のページの「無断の複製・転売・改変を禁止」の文を出さず、「原作は〈ライセンス〉で公開されています。この電子図書は、原作に日本語訳と音声を加えてエファジャパンが制作しました。」を、その本の言葉・英語・日本語で出すようにしました。個別に許諾を得た本は、これまでどおりです。",
           "（v3.6.85）書籍情報のページで、ライセンス名（CC BY 4.0 など）の横に、ライセンスの説明のページの URL を付けました。",
@@ -153,7 +160,7 @@
       "filename": "EFAManual_PROD_v3_22.docx",
       "version": "3.22",
       "set_filename": "EFAManual_PROD_Set_v3_22.zip",
-      "set_download_url": "https://drive.usercontent.google.com/download?id=1kRLpBqysQjMJ9PogiUnPkBxy2zp5IZnJ&export=download&confirm=t",
+      "set_download_url": "https://drive.usercontent.google.com/download?id=1JB7oxrVNCOw0z64vDxJmFMC-SsaJVaE3&export=download&confirm=t",
       "folder_url": "https://drive.google.com/drive/folders/1c6fu1-fAN9OY7-RLYvMuy-0fBE4XlTF4",
       "tts_report": {
         "filename": "TTS_ReportForm_v1_3.docx",
