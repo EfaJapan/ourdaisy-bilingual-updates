@@ -90,7 +90,12 @@
   .warn > * + * { margin-top:8px; }
 
   .two > *, .type > *, .row > * { min-width:0; }
-  .app { display:flex; flex-direction:column; }
+  /* 2枚のカードの段（説明・ボタン・画面写真…）を、文の長さに関係なく横にそろえる */
+  .apps { display:grid; grid-template-columns:1fr 1fr; column-gap:16px; }
+  .app { display:grid; grid-row:span 7; grid-template-rows:subgrid; row-gap:0; min-width:0; align-content:start; }
+  .app > * { min-width:0; align-self:start; }
+  .app .top { grid-row:1; } .app .desc { grid-row:2; } .app .btn { grid-row:3; } .app .started { grid-row:4; }
+  .app .check { grid-row:5; } .app .shot { grid-row:6; } .app details { grid-row:7; }
   .app .top { display:flex; gap:12px; align-items:center; }
   .app .top img { width:52px; height:52px; }
   .task { font-size:.84rem; font-weight:700; color:var(--t); line-height:1.5; }
@@ -107,6 +112,32 @@
   .cl li { overflow-wrap:anywhere; }
   .cl li + li { margin-top:6px; }
   .cl-h { font-weight:700; color:var(--blue); font-size:.9rem; }
+
+  /* ── ガイドとマニュアル：アプリの案内と見分けがつくよう、紺の枠でひとまとめにする ── */
+  .docs { border:3px solid var(--blue-d); border-radius:16px; background:var(--blue-l); overflow:hidden; }
+  .docs-h { background:var(--blue-d); color:#fff; padding:18px 22px 20px; }
+  .docs-h h2 { margin:8px 0 4px; }
+  .all { display:inline-block; background:#FFD98A; color:#3B2A00; font-weight:700; font-size:.86rem; line-height:1.5; border-radius:999px; padding:3px 14px; }
+  .doc { display:grid; grid-template-columns:84px 1fr 290px; gap:6px 20px; align-items:center; background:#fff; border-radius:12px; padding:18px; margin:14px; }
+  .doc > img { border:1px solid var(--line); box-shadow:0 2px 6px rgba(0,40,70,.18); }
+  .doc .task { color:var(--blue); }
+  .doc .started { grid-column:1/-1; margin-top:8px; }
+  .docs-link { display:flex; gap:12px; align-items:center; background:var(--blue-d); color:#fff; border-radius:12px; padding:14px 18px; text-decoration:none; font-weight:700; line-height:1.6; }
+  .docs-link:hover { background:#00305A; }
+  .docs-link::after { content:'↓'; margin-left:auto; font-size:1.2rem; }
+
+  /* ── OCRアプリ：まれな作業。埋もれないよう、破線の枠と色で分ける ── */
+  .ocr { border:2px dashed #C77700; background:#FFF6DF; }
+  .ocr > summary { display:grid; grid-template-columns:auto 1fr auto; gap:4px 14px; align-items:center; list-style:none; padding:16px 18px; }
+  .ocr > summary::-webkit-details-marker { display:none; }
+  .ocr > summary::after { content:'開く ▼'; color:#7A4E00; font-size:.92rem; white-space:nowrap; }
+  .ocr[open] > summary::after { content:'閉じる ▲'; }
+  .ocr[open] > summary { border-bottom:2px dashed #C77700; }
+  .ocr .tag { background:#7A4E00; color:#fff; border-radius:8px; padding:4px 12px; font-size:.88rem; }
+  .ocr .ttl { font-family:var(--head); font-size:1.12rem; }
+  .ocr .ttl small { display:block; font:400 .9rem/1.6 'BIZ UDPGothic',sans-serif; }
+  .ocr > .in { background:#fff; border-radius:0 0 10px 10px; }
+  .ocr .dl { max-width:520px; }
 
   .steps { list-style:none; padding:0; counter-reset:s; }
   .steps > li { counter-increment:s; position:relative; padding:0 0 18px 48px; }
@@ -137,7 +168,15 @@
   footer img { width:52px; }
 
   @media (max-width:760px) {
-    .types, .two, .readers { grid-template-columns:1fr; }
+    .types, .two, .readers, .apps { grid-template-columns:1fr; }
+    .app + .app { margin-top:16px; }
+    .doc { grid-template-columns:72px 1fr; gap:12px 14px; padding:14px; margin:10px; }
+    .doc > img { align-self:start; }
+    .doc .btn { grid-column:1/-1; }
+    .docs-h { padding:16px; }
+    .ocr > summary { grid-template-columns:1fr auto; }
+    .ocr .tag { justify-self:start; }
+    .ocr .ttl { grid-column:1/-1; grid-row:2; }
     .type { padding:14px; row-gap:8px; }
     h2 { font-size:1.28rem; }
     header h1 { font-size:1.15rem; }
@@ -223,16 +262,16 @@
 
   <p id="apps-section">アプリは<b>作業ごとに1つ</b>です。予約した作業のアプリをダウンロードしてください。両方の作業をする方は、2つとも入れてかまいません。</p>
 
-  <div class="two">
+  <div class="apps">
     <article class="box app" id="translator">
       <div class="top">
         <img src="img/icon_translator.png" alt="翻訳アプリのアイコン（橙色の本と「あ」）" width="52" height="52">
         <div><p class="task">「翻訳アプリの実行」を予約した方</p><h3>翻訳アプリ</h3></div>
       </div>
-      <p>母語の Word 原稿から、日本語つきの Word を作ります。中国語を含む13言語に対応しています。</p>
+      <p class="desc">母語の Word 原稿から、日本語つきの Word を作ります。中国語を含む13言語に対応しています。</p>
       <a class="btn" data-app="translator" href="https://drive.google.com/drive/folders/1vF6Fk4H_6YUgppnV2RICaH2MALhxZiU3" target="_blank" rel="noopener">翻訳アプリをダウンロード<small data-meta="translator">Windows 用・ZIP ファイル</small></a>
       <div class="started" data-started="translator" role="status" hidden></div>
-      <p class="sub" data-check="translator" hidden></p>
+      <p class="sub check" data-check="translator" hidden></p>
       <img class="shot" src="img/screen_translator.webp" alt="翻訳アプリの画面。4つの手順が上から順に並んでいる" width="960" height="725" loading="lazy">
       <details data-cl="translator" hidden><summary>この版で変わったこと</summary><div class="in cl"></div></details>
     </article>
@@ -242,14 +281,38 @@
         <img src="img/icon_daisy.png" alt="DAISYアプリのアイコン（青い本と音の波）" width="52" height="52">
         <div><p class="task">「DAISY図書アプリの実行」を予約した方</p><h3>DAISYアプリ</h3></div>
       </div>
-      <p>3つの Word から、音声つきの電子図書（EPUB）を作ります。</p>
+      <p class="desc">3つの Word から、音声つきの電子図書（EPUB）を作ります。</p>
       <a class="btn" data-app="daisy" href="https://drive.google.com/drive/folders/1vF6Fk4H_6YUgppnV2RICaH2MALhxZiU3" target="_blank" rel="noopener">DAISYアプリをダウンロード<small data-meta="daisy">Windows 用・ZIP ファイル</small></a>
       <div class="started" data-started="daisy" role="status" hidden></div>
-      <p class="sub" data-check="daisy" hidden></p>
+      <p class="sub check" data-check="daisy" hidden></p>
       <img class="shot" src="img/screen_daisy.webp" alt="DAISYアプリの画面。4つの手順が上から順に並んでいる" width="960" height="717" loading="lazy">
       <details data-cl="daisy" hidden><summary>この版で変わったこと</summary><div class="in cl"></div></details>
     </article>
   </div>
+
+  <details class="ocr" id="ocr-section">
+    <summary><span class="tag">まれな作業</span><span class="ttl">「Word原稿の作成」を予約した方は、OCRアプリを使います<small>紙の絵本しかなく、スキャンして原稿を作るときだけのアプリです。</small></span></summary>
+    <div class="in">
+      <p>紙の絵本しかないときに、スキャンした PDF から文字を読み取り、Word の下書きを作るアプリです。ほとんどの本は原稿がそろっているため、この作業は要りません。</p>
+      <div class="warn"><b>このアプリだけは、先に Python を入れる必要があります。</b>制作マニュアルの付録F の手順で入れてから、フォルダの中の「setup_EFAOurDaisyOCR」を実行してください。</div>
+      <ul>
+        <li>Windows 専用です。原本はスキャナーで取り込みます（スマホの写真は使えません）。</li>
+        <li>読み取れる言語は、下の一覧にある11言語です。</li>
+        <li>結果は下書きです。文字化けは無理に直さなくてかまいません。現地スタッフが確認します。</li>
+      </ul>
+      <p><b>1. アプリをダウンロードする</b></p>
+      <a class="btn dl" id="ocr-dl-link" href="#ocr-section" rel="noreferrer">OCRアプリをダウンロード<small>v1.0.1・約93MB・Windows 用 ZIP</small></a>
+      <p class="sub">「ウイルス スキャンを実行できません」という画面が出たら、ファイルが大きいためです。「このままダウンロード」を押してください。</p>
+      <p><label for="ocr-lang-select"><b>2. 本の言語のデータをダウンロードする</b></label></p>
+      <div class="row dl">
+        <select id="ocr-lang-select"><option value="">言語を選んでください</option></select>
+        <button class="btn" id="ocr-lang-dl" type="button" disabled>ダウンロード</button>
+      </div>
+      <p class="sub">ダウンロードしたファイル（例：<code>lao.traineddata</code>）は、アプリのフォルダの中の <code>tessdata</code> フォルダに入れます。</p>
+    </div>
+  </details>
+
+  <a class="docs-link" href="#manual-section">アプリのほかに、ガイドとマニュアルも必要です</a>
 
   <div class="box" id="after-download">
     <h3>ダウンロードしたあとの手順（2つのアプリに共通）</h3>
@@ -303,28 +366,6 @@
     <p class="sub">読むところ：<a href="#manual-section">スタートガイド P7</a>、制作マニュアル Ch.2・Ch.3 と、翻訳は Ch.5、DAISY は Ch.7。</p>
   </div>
 
-  <details id="ocr-section">
-    <summary>「Word原稿の作成」を予約した方へ：OCRアプリ（まれな作業です）</summary>
-    <div class="in">
-      <p>紙の絵本しかないときに、スキャンした PDF から文字を読み取り、Word の下書きを作るアプリです。ほとんどの本は原稿がそろっているため、この作業は要りません。</p>
-      <div class="warn"><b>このアプリだけは、先に Python を入れる必要があります。</b>制作マニュアルの付録F の手順で入れてから、フォルダの中の「setup_EFAOurDaisyOCR」を実行してください。</div>
-      <ul>
-        <li>Windows 専用です。原本はスキャナーで取り込みます（スマホの写真は使えません）。</li>
-        <li>読み取れる言語は、下の一覧にある11言語です。</li>
-        <li>結果は下書きです。文字化けは無理に直さなくてかまいません。現地スタッフが確認します。</li>
-      </ul>
-      <p><b>1. アプリをダウンロードする</b></p>
-      <a class="btn auto" id="ocr-dl-link" href="#ocr-section" rel="noreferrer">OCRアプリをダウンロード<small>v1.0.1・約93MB・Windows 用 ZIP</small></a>
-      <p class="sub">「ウイルス スキャンを実行できません」という画面が出たら、ファイルが大きいためです。「このままダウンロード」を押してください。</p>
-      <p><label for="ocr-lang-select"><b>2. 本の言語のデータをダウンロードする</b></label></p>
-      <div class="row">
-        <select id="ocr-lang-select"><option value="">言語を選んでください</option></select>
-        <button class="btn" id="ocr-lang-dl" type="button" disabled>ダウンロード</button>
-      </div>
-      <p class="sub">ダウンロードしたファイル（例：<code>lao.traineddata</code>）は、アプリのフォルダの中の <code>tessdata</code> フォルダに入れます。</p>
-    </div>
-  </details>
-
   <p class="sub">タイプA の方は、<a href="#b">やさしい日本語の確認</a>と<a href="#c">音声の確認</a>も担当できます。どちらもアプリは要りません。</p>
 </section>
 
@@ -332,6 +373,8 @@
 <section class="panel b" id="b" role="tabpanel" aria-labelledby="tab-b">
   <div class="p-head"><span class="badge" aria-hidden="true">B</span><h2>タイプB：やさしい日本語の確認</h2></div>
   <div class="answer"><strong>アプリのダウンロードは要りません。</strong>Word が使える Windows パソコンで作業します。</div>
+  <a class="docs-link" href="#manual-section">ガイドとマニュアルをご用意ください</a>
+
 
   <div class="box">
     <h3>作業の流れ</h3>
@@ -362,6 +405,8 @@
 <section class="panel c" id="c" role="tabpanel" aria-labelledby="tab-c">
   <div class="p-head"><span class="badge" aria-hidden="true">C</span><h2>タイプC：音声の確認</h2></div>
   <div class="answer"><strong>アプリのダウンロードは要りません。</strong>予約確認メールの「専用リンク」を開いて聞きます。パソコンでもスマホでもできます。2026年12月から、リーダーアプリなしで聞けるようになりました。</div>
+  <a class="docs-link" href="#manual-section">ガイドとマニュアルをご用意ください</a>
+
 
   <div class="box">
     <h3>作業の流れ（おすすめ）</h3>
@@ -405,23 +450,32 @@
 
 <!-- ══ マニュアル ══ -->
 <section id="manual-section">
-  <h2>ガイドとマニュアル（全員）</h2>
-  <p>先にスタートガイドを読み、くわしい操作はマニュアルの自分の章で確かめます。全部を読む必要はありません。</p>
-  <div class="two" style="margin-top:16px">
-    <div class="box">
-      <p class="task" style="color:var(--blue)">はじめに読む</p>
-      <h3>スタートガイド</h3>
-      <p>全8ページ、10分ほどで読めます。スマホでも開けます。</p>
+  <div class="docs">
+    <div class="docs-h">
+      <span class="all">タイプA・B・C 全員</span>
+      <h2>ガイドとマニュアルも、必ずご用意ください</h2>
+      <p>作業の手順は、この2つに書いてあります。読むのは自分のタイプのところだけで大丈夫です。</p>
+    </div>
+    <article class="doc">
+      <img src="img/cover_guide.webp" alt="スタートガイドの表紙" width="240" height="339" loading="lazy">
+      <div>
+        <p class="task">1. はじめに読む</p>
+        <h3>スタートガイド</h3>
+        <p>全8ページ、10分ほどで読めます。スマホでも開けます。</p>
+      </div>
       <a class="btn" id="guide-link" href="https://drive.google.com/drive/folders/1c6fu1-fAN9OY7-RLYvMuy-0fBE4XlTF4" target="_blank" rel="noopener">スタートガイドを開く<small data-meta="guide">PDF</small></a>
-    </div>
-    <div class="box">
-      <p class="task" style="color:var(--blue)">作業のときに見る</p>
-      <h3>制作マニュアル</h3>
-      <p>作業ごとの手順と、困ったときの対処をまとめた Word ファイルです。</p>
-      <a class="btn" id="manual-dl-link" href="https://drive.google.com/drive/folders/1c6fu1-fAN9OY7-RLYvMuy-0fBE4XlTF4" target="_blank" rel="noopener">マニュアルをダウンロード<small data-meta="manual">ZIP ファイル</small></a>
+    </article>
+    <article class="doc">
+      <img src="img/cover_manual.webp" alt="制作マニュアルの表紙" width="240" height="339" loading="lazy">
+      <div>
+        <p class="task">2. 作業のときに見る</p>
+        <h3>制作マニュアル</h3>
+        <p>作業ごとの手順と、困ったときの対処をまとめた Word ファイルです。</p>
+        <p class="sub">ZIP を右クリックして「すべて展開」してから開きます。スタートガイドと、音声確認のレポート用紙（使わなくてもかまいません）も入っています。</p>
+      </div>
+      <a class="btn" id="manual-dl-link" href="https://drive.google.com/drive/folders/1c6fu1-fAN9OY7-RLYvMuy-0fBE4XlTF4" target="_blank" rel="noopener">マニュアルをダウンロード<small data-meta="manual">ZIP</small></a>
       <div class="started" data-started="manual" role="status" hidden></div>
-      <p class="sub">ZIP を右クリックして「すべて展開」すると、マニュアル、スタートガイド、音声確認のレポート用紙（使わなくてもかまいません）が入っています。</p>
-    </div>
+    </article>
   </div>
 </section>
 
@@ -547,6 +601,12 @@ const RELEASES_URLS = [
   'https://raw.githubusercontent.com/EfaJapan/ourdaisy-bilingual-updates/main/releases.json',
   'releases.json'
 ];
+// ガイドとマニュアルの更新日。releases.json には日付がないため、
+// 版が変わった日を .github/workflows/manual-dates.yml が記録している
+const DATES_URLS = [
+  'https://raw.githubusercontent.com/EfaJapan/ourdaisy-bilingual-updates/main/manual_dates.json',
+  'manual_dates.json'
+];
 const APP_LABEL = {
   translator: { name: '翻訳アプリ', title: 'OurDAISY 翻訳アプリ' },
   daisy: { name: 'DAISYアプリ', title: 'OurDAISY DAISYアプリ' }
@@ -568,8 +628,8 @@ function setZip(a, url) {
   a.dataset.direct = '1';
 }
 
-async function fetchReleases() {
-  for (const u of RELEASES_URLS) {
+async function fetchJson(urls) {
+  for (const u of urls) {
     try {
       // 更新の直後に古い内容が出ないよう、毎回取り直す
       const res = await fetch(u + '?t=' + Date.now(), { cache: 'no-store' });
@@ -580,7 +640,7 @@ async function fetchReleases() {
 }
 
 async function loadReleases() {
-  const data = await fetchReleases();
+  const data = await fetchJson(RELEASES_URLS);
   if (!data) return;
   Object.keys(APP_LABEL).forEach(function (key) {
     const app = data.apps && data.apps[key];
@@ -605,12 +665,21 @@ async function loadReleases() {
   if (!mn) return;
   if (mn.set_download_url) setZip($('#manual-dl-link'), mn.set_download_url);
   if (mn.folder_url) $('#manual-folder').href = mn.folder_url;
-  setMeta('manual', [mn.version && 'v' + mn.version, 'ZIP ファイル', mn.updated && formatDateJp(mn.updated) + '更新']);
-  const sg = mn.start_guide;
-  const id = sg && String(sg.download_url || '').match(/[?&]id=([\w-]+)/);
+  const sg = mn.start_guide || {};
+  const id = String(sg.download_url || '').match(/[?&]id=([\w-]+)/);
   if (id) $('#guide-link').href = 'https://drive.google.com/file/d/' + id[1] + '/view';
-  const sv = sg && String(sg.filename || '').match(/_v(\d+)_(\d+)/);
-  if (sv) setMeta('guide', ['v' + sv[1] + '.' + sv[2], 'PDF', '新しいタブで開きます']);
+  const sv = String(sg.filename || '').match(/_v(\d+)_(\d+)/);
+  const guideVer = sv ? sv[1] + '.' + sv[2] : '';
+  const paint = function (dates) {
+    const day = function (key, ver, own) {
+      const d = own || (dates && dates[key] && dates[key].version === ver && dates[key].updated);
+      return d ? formatDateJp(d) + '更新' : '';
+    };
+    setMeta('manual', [mn.version && 'v' + mn.version, 'ZIP', day('manual', mn.version, mn.updated)]);
+    setMeta('guide', [guideVer && 'v' + guideVer, 'PDF', day('start_guide', guideVer, sg.updated)]);
+  };
+  paint(null);
+  paint(await fetchJson(DATES_URLS));
 }
 
 /* ダウンロードを押したあと、次にすることをその場に出す */
