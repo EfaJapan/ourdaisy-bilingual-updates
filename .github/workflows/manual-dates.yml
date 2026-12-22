@@ -1,0 +1,27 @@
+name: ガイドとマニュアルの更新日を記録
+
+on:
+  push:
+    branches: [main]
+    paths: [releases.json]
+
+permissions:
+  contents: write
+
+concurrency: manual-dates
+
+jobs:
+  record:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 .github/scripts/manual_dates.py
+      - name: 版が変わったときだけ保存する
+        run: |
+          git add manual_dates.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "[auto] ガイドとマニュアルの更新日を記録"
+          git pull --rebase origin main
+          git push
