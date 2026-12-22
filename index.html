@@ -2,1230 +2,633 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>アプリダウンロード | OurDAISY バイリンガルDAISY図書制作</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>アプリとマニュアルのダウンロード｜OurDAISY ボランティア</title>
+<meta name="description" content="OurDAISY ボランティアのための、アプリと制作マニュアルのダウンロードページです。タイプA・B・C ごとに、必要なものと手順をまとめています。">
+<link rel="icon" href="img/icon_daisy.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
 <style>
+  /* 色はアプリ・スタートガイドとそろえる（A＝青、B＝緑、C＝橙） */
   :root {
-    --blue: #005EAD;
-    --blue-dark: #00407a;
-    --blue-light: #e8f1fb;
-    --blue-mid: #cce0f5;
-    --accent: #f0a500;
-    --text: #1a2a3a;
-    --text-light: #4a5a6a;
-    --white: #ffffff;
-    --bg: #f5f8fc;
-    --radius: 16px;
-    --shadow: 0 4px 24px rgba(0,94,173,0.10);
-    --shadow-hover: 0 8px 32px rgba(0,94,173,0.18);
-    --green: #2a9d5c;
-    --green-light: #f0f9f4;
-    --accent-light: #fff8e8;
-    /* ボランティアタイプ配色（Flyer V1 等の既存資料と統一） */
-    --type-a: #D64550;
-    --type-b: #2a9d5c;
-    --type-c: #7C5CBF;
-  }
-
-  html { scroll-behavior: smooth; }
-
-  #type-guide, #ocr-section, #apps-section, #reader-section, #manual-section {
-    scroll-margin-top: 20px;
-  }
-
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-
-  body {
-    font-family: 'BIZ UDPGothic', 'Noto Sans JP', 'Yu Gothic', sans-serif;
-    background: var(--bg);
-    color: var(--text);
-    min-height: 100vh;
-  }
-
-  /* ── ヘッダー ── */
-  header {
-    background: var(--blue);
-    color: var(--white);
-    padding: 0;
-  }
-
-  .header-inner {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 28px 24px 24px;
-    display: flex;
-    align-items: center;
-    gap: 20px;
-  }
-
-  .logo-area {
-    display: flex;
-    align-items: center;
-    gap: 14px;
-  }
-
-  .logo-mark {
-    width: 52px;
-    height: 52px;
-    background: var(--white);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-  }
-
-  .logo-mark svg { width: 36px; height: 36px; }
-
-  .header-text h1 {
-    font-size: 1.35rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    line-height: 1.3;
-  }
-
-  .header-text p {
-    font-size: 0.82rem;
-    opacity: 0.82;
-    margin-top: 4px;
-    letter-spacing: 0.03em;
-  }
-
-  /* ── ミッションバー ── */
-  .mission-bar {
-    background: var(--blue-dark);
-    padding: 14px 24px;
-    text-align: center;
-    font-size: 0.88rem;
-    color: rgba(255,255,255,0.92);
-    letter-spacing: 0.04em;
-    line-height: 1.7;
-  }
-
-  /* ── メインコンテンツ ── */
-  main {
-    max-width: 960px;
-    margin: 0 auto;
-    padding: 40px 24px 60px;
-  }
-
-  /* ── セクションタイトル ── */
-  .section-label {
-    display: inline-flex;
-    align-items: center;
-    gap: 8px;
-    background: var(--blue);
-    color: var(--white);
-    font-size: 0.78rem;
-    font-weight: 700;
-    letter-spacing: 0.1em;
-    padding: 5px 14px;
-    border-radius: 20px;
-    margin-bottom: 16px;
-  }
-
-  /* ── アプリカード ── */
-  .app-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 24px;
-    margin-bottom: 40px;
-  }
-
-  @media (max-width: 660px) {
-    .app-grid { grid-template-columns: 1fr; }
-  }
-
-  /* ── タイプ診断ガイド ── */
-  .type-intro {
-    font-size: 0.86rem;
-    color: var(--text-light);
-    line-height: 1.8;
-    margin-bottom: 20px;
-    max-width: 720px;
-  }
-
-  .type-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    gap: 18px;
-    margin-bottom: 12px;
-  }
-
-  @media (max-width: 780px) {
-    .type-grid { grid-template-columns: 1fr; }
-  }
-
-  .type-card {
-    background: var(--white);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    padding: 22px 22px 24px;
-    border-top: 5px solid var(--type-color);
-    display: flex;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  .type-card.type-a { --type-color: var(--type-a); }
-  .type-card.type-b { --type-color: var(--type-b); }
-  .type-card.type-c { --type-color: var(--type-c); }
-
-  .type-badge-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-  }
-
-  .type-badge {
-    width: 40px;
-    height: 40px;
-    border-radius: 10px;
-    background: var(--type-color);
-    color: var(--white);
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 1.15rem;
-    font-weight: 700;
-    flex-shrink: 0;
-  }
-
-  .type-name {
-    font-size: 1rem;
-    font-weight: 700;
-    color: var(--text);
-    line-height: 1.4;
-  }
-
-  .type-desc {
-    font-size: 0.83rem;
-    color: var(--text-light);
-    line-height: 1.75;
-  }
-
-  .type-tasks {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 4px;
-  }
-
-  .type-tasks li {
-    font-size: 0.8rem;
-    color: var(--text);
-    line-height: 1.6;
-    padding-left: 14px;
-    position: relative;
-  }
-
-  .type-tasks li::before {
-    content: '▸';
-    position: absolute;
-    left: 0;
-    color: var(--type-color);
-    font-size: 0.7rem;
-  }
-
-  .type-downloads {
-    background: var(--bg);
-    border-radius: 8px;
-    padding: 10px 12px;
-    font-size: 0.78rem;
-    color: var(--text-light);
-    line-height: 1.7;
-  }
-
-  .type-downloads strong { color: var(--text); }
-
-  .type-cta {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: 6px;
-    background: var(--type-color);
-    color: var(--white);
-    text-decoration: none;
-    font-size: 0.82rem;
-    font-weight: 700;
-    padding: 10px 16px;
-    border-radius: 8px;
-    margin-top: auto;
-    transition: opacity 0.2s;
-  }
-
-  .type-cta:hover { opacity: 0.88; }
-
-  .type-cta.is-static {
-    background: var(--bg);
-    color: var(--text-light);
-    text-align: center;
-    cursor: default;
-  }
-
-  /* 各アプリカードに付ける「作業・タイプ」チップ */
-  .type-chip {
-    display: inline-flex;
-    align-items: center;
-    gap: 6px;
-    font-size: 0.72rem;
-    font-weight: 700;
-    padding: 4px 10px 4px 8px;
-    border-radius: 20px;
-    background: var(--white);
-    letter-spacing: 0.02em;
-    margin-top: 10px;
-  }
-
-  .type-chip::before {
-    content: '';
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    flex-shrink: 0;
-  }
-
-  .type-chip.chip-a { color: var(--type-a); }
-  .type-chip.chip-a::before { background: var(--type-a); }
-  .type-chip.chip-b { color: var(--type-b); }
-  .type-chip.chip-b::before { background: var(--type-b); }
-  .type-chip.chip-c { color: var(--type-c); }
-  .type-chip.chip-c::before { background: var(--type-c); }
-
-  .app-card {
-    background: var(--white);
-    border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    overflow: hidden;
-    display: flex;
-    flex-direction: column;
-    transition: box-shadow 0.2s, transform 0.2s;
-  }
-
-  .app-card:hover {
-    box-shadow: var(--shadow-hover);
-    transform: translateY(-2px);
-  }
-
-  .card-header {
-    background: linear-gradient(135deg, var(--blue) 0%, var(--blue-dark) 100%);
-    padding: 24px 24px 20px;
-    color: var(--white);
-  }
-
-  .app-icon {
-    width: 48px;
-    height: 48px;
-    background: rgba(255,255,255,0.18);
-    border-radius: 12px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    margin-bottom: 14px;
-    font-size: 1.6rem;
-  }
-
-  .app-name {
-    font-size: 1.1rem;
-    font-weight: 700;
-    letter-spacing: 0.02em;
-    margin-bottom: 6px;
-  }
-
-  .app-tagline {
-    font-size: 0.82rem;
-    opacity: 0.88;
-    line-height: 1.6;
-  }
-
-  .card-body {
-    padding: 20px 24px;
-    flex: 1;
-    display: flex;
-    flex-direction: column;
-    gap: 16px;
-  }
-
-  .what-it-does {
-    font-size: 0.88rem;
-    color: var(--text-light);
-    line-height: 1.75;
-  }
-
-  .feature-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-
-  .feature-list li {
-    display: flex;
-    align-items: flex-start;
-    gap: 10px;
-    font-size: 0.85rem;
-    color: var(--text);
-    line-height: 1.6;
-  }
-
-  .feature-list li::before {
-    content: '';
-    width: 8px;
-    height: 8px;
-    background: var(--blue);
-    border-radius: 50%;
-    flex-shrink: 0;
-    margin-top: 7px;
-  }
-
-  /* バージョン情報 */
-  .version-box {
-    background: var(--blue-light);
-    border-radius: 10px;
-    padding: 14px 16px;
-    border-left: 4px solid var(--blue);
-  }
-
-  .version-row {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-    margin-bottom: 10px;
-  }
-
-  .version-badge {
-    background: var(--blue);
-    color: var(--white);
-    font-size: 0.75rem;
-    font-weight: 700;
-    padding: 3px 10px;
-    border-radius: 20px;
-    letter-spacing: 0.05em;
-  }
-
-  .version-date {
-    font-size: 0.78rem;
-    color: var(--text-light);
-  }
-
-  .changelog-title {
-    font-size: 0.78rem;
-    font-weight: 700;
-    color: var(--blue);
-    margin-bottom: 8px;
-    letter-spacing: 0.05em;
-  }
-
-  .changelog-list {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    gap: 5px;
-  }
-
-  .changelog-list li {
-    font-size: 0.8rem;
-    color: var(--text-light);
-    line-height: 1.6;
-    padding-left: 14px;
-    position: relative;
-  }
-
-  .changelog-list li::before {
-    content: '▸';
-    position: absolute;
-    left: 0;
-    color: var(--blue);
-    font-size: 0.7rem;
-  }
-
-  /* 変更点：ふだんは最初の数件だけ表示し、ボタンで全文を開く */
-  .changelog-list li.cl-more { display: none; }
-  .changelog-list.open li.cl-more { display: list-item; }
-  .changelog-toggle {
-    margin-top: 8px;
-    background: none;
-    border: 1px solid #C5DEFF;
-    border-radius: 999px;
-    padding: 4px 14px;
-    font-size: 0.76rem;
-    font-weight: 700;
-    color: var(--blue);
-    cursor: pointer;
-    font-family: inherit;
-  }
-  .changelog-toggle:hover { background: #F0F6FF; }
-  .changelog-toggle:focus-visible { outline: 2px solid var(--blue); outline-offset: 2px; }
-
-  /* ダウンロードボタン */
-  .download-btn {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 10px;
-    background: var(--blue);
-    color: var(--white);
-    text-decoration: none;
-    font-size: 0.95rem;
-    font-weight: 700;
-    padding: 14px 20px;
-    border-radius: 10px;
-    transition: background 0.2s, transform 0.15s;
-    letter-spacing: 0.03em;
-    margin-top: auto;
-  }
-
-  .download-btn:hover {
-    background: var(--blue-dark);
-    transform: translateY(-1px);
-  }
-
-  .download-btn svg {
-    width: 20px;
-    height: 20px;
-    flex-shrink: 0;
-  }
-
-  .btn-sub {
-    font-size: 0.72rem;
-    opacity: 0.82;
-    font-weight: 400;
-    margin-left: 4px;
-  }
-
-  /* ── 対象・目的セクション ── */
-  .info-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 20px;
-    margin-bottom: 40px;
-  }
-
-  @media (max-width: 660px) {
-    .info-grid { grid-template-columns: 1fr; }
-  }
-
-  .info-card {
-    background: var(--white);
-    border-radius: var(--radius);
-    padding: 22px 24px;
-    box-shadow: var(--shadow);
-  }
-
-  .info-card h3 {
-    font-size: 0.95rem;
-    font-weight: 700;
-    color: var(--blue);
-    margin-bottom: 12px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .info-card p, .info-card li {
-    font-size: 0.86rem;
-    color: var(--text-light);
-    line-height: 1.8;
-  }
-
-  .info-card ul {
-    list-style: none;
-    padding: 0;
-  }
-
-  .info-card ul li {
-    padding-left: 16px;
-    position: relative;
-  }
-
-  .info-card ul li::before {
-    content: '・';
-    position: absolute;
-    left: 0;
-    color: var(--blue);
-  }
-
-  /* ── 注意事項 ── */
-  .notice-box {
-    background: var(--white);
-    border-radius: var(--radius);
-    padding: 24px 28px;
-    box-shadow: var(--shadow);
-    margin-bottom: 40px;
-    border-top: 4px solid var(--accent);
-  }
-
-  .notice-box h3 {
-    font-size: 0.92rem;
-    font-weight: 700;
-    color: var(--text);
-    margin-bottom: 14px;
-    display: flex;
-    align-items: center;
-    gap: 8px;
-  }
-
-  .notice-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 16px;
-  }
-
-  @media (max-width: 560px) {
-    .notice-grid { grid-template-columns: 1fr; }
-  }
-
-  .notice-item {
-    background: var(--bg);
-    border-radius: 10px;
-    padding: 14px 16px;
-  }
-
-  .notice-item h4 {
-    font-size: 0.8rem;
-    font-weight: 700;
-    color: var(--blue);
-    margin-bottom: 6px;
-    letter-spacing: 0.03em;
-  }
-
-  .notice-item p {
-    font-size: 0.8rem;
-    color: var(--text-light);
-    line-height: 1.7;
-  }
-
-  /* ── フッター ── */
-  footer {
-    background: var(--blue-dark);
-    color: rgba(255,255,255,0.75);
-    text-align: center;
-    padding: 24px;
-    font-size: 0.78rem;
-    line-height: 1.8;
-  }
-
-  footer a {
-    color: rgba(255,255,255,0.88);
-    text-decoration: none;
-  }
-
-  footer a:hover { text-decoration: underline; }
-
-  /* アニメーション */
-  .app-card, .info-card, .notice-box {
-    animation: fadeUp 0.5s ease both;
-  }
-
-  .app-card:nth-child(2) { animation-delay: 0.08s; }
-  .info-card:nth-child(2) { animation-delay: 0.08s; }
-
-  @keyframes fadeUp {
-    from { opacity: 0; transform: translateY(16px); }
-    to   { opacity: 1; transform: translateY(0); }
+    --blue:#0065A4; --blue-d:#004070; --blue-l:#E6F2FA;
+    --a:#005EAD; --a-l:#EAF3FB; --b:#1E7F49; --b-l:#EAF6EF; --c:#B85600; --c-l:#FDF1E6;
+    --ink:#1A2E45; --sub:#4D5D6E; --line:#D5DEE7; --bg:#FFFEFA; --warn-l:#FFF6DF; --warn:#7A4E00;
+    --head:'Zen Maru Gothic','BIZ UDPGothic','Hiragino Maru Gothic ProN',sans-serif;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; -webkit-text-size-adjust:100%; }
+  @media (prefers-reduced-motion:reduce) { html { scroll-behavior:auto; } }
+  body { font-family:'BIZ UDPGothic','Hiragino Kaku Gothic ProN','Yu Gothic',Meiryo,sans-serif; font-size:16px; line-height:1.75; color:var(--ink); background:var(--bg); word-break:auto-phrase; }
+  a { color:var(--blue); }
+  img { max-width:100%; height:auto; display:block; }
+  ul, ol { padding-left:1.3em; }
+  h1, h2, h3 { font-family:var(--head); line-height:1.45; text-wrap:balance; }
+  :focus-visible { outline:3px solid #F39800; outline-offset:2px; border-radius:4px; }
+  .wrap { max-width:960px; margin:0 auto; padding:0 20px; }
+  [id] { scroll-margin-top:16px; }
+  .sub { color:var(--sub); font-size:.92rem; }
+  .nb { white-space:nowrap; }
+
+  header { background:var(--blue-d); color:#fff; }
+  header .wrap { display:flex; align-items:center; gap:14px; padding-top:16px; padding-bottom:16px; flex-wrap:wrap; }
+  header img { width:44px; height:44px; }
+  header .t { flex:1 1 260px; }
+  header p { font-size:.86rem; opacity:.9; line-height:1.5; }
+  header h1 { font-size:1.35rem; }
+  .form-link { color:#fff; border:1.5px solid rgba(255,255,255,.7); border-radius:999px; padding:8px 18px; text-decoration:none; font-size:.9rem; font-weight:700; }
+  .form-link:hover { background:#fff; color:var(--blue-d); }
+
+  main > section { padding:36px 0 0; }
+  h2 { font-size:1.45rem; margin-bottom:6px; }
+  h3 { font-size:1.12rem; }
+
+  /* ── タイプを選ぶ ── */
+  .types { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; margin:18px 0 14px; }
+  .type { --t:var(--a); --tl:var(--a-l); display:grid; grid-template-columns:auto 1fr; column-gap:12px; row-gap:10px; grid-template-rows:auto auto 1fr auto; text-align:left; font:inherit; color:inherit; background:#fff; border:2px solid var(--line); border-radius:14px; padding:16px; cursor:pointer; text-decoration:none; }
+  .type.b, .panel.b { --t:var(--b); --tl:var(--b-l); }
+  .type.c, .panel.c { --t:var(--c); --tl:var(--c-l); }
+  .type:hover { border-color:var(--t); }
+  .type[aria-selected="true"] { border-color:var(--t); background:var(--tl); box-shadow:inset 0 0 0 1px var(--t); }
+  .badge { width:44px; height:44px; border-radius:10px; background:var(--t); color:#fff; font:700 1.4rem/44px var(--head); text-align:center; }
+  .type .n { font-family:var(--head); font-weight:700; font-size:1.05rem; line-height:1.4; align-self:center; }
+  .type .n small { display:block; font:400 .8rem/1.4 'BIZ UDPGothic',sans-serif; color:var(--sub); }
+  .type .d, .type .v, .type .go { grid-column:1/-1; }
+  .type .d { font-size:.9rem; line-height:1.65; }
+  .type .v { font-size:.9rem; line-height:1.55; border-top:1px solid var(--line); padding-top:10px; }
+  .type .v b { color:var(--t); font-size:1rem; display:block; }
+  .type .go { font-weight:700; font-size:.92rem; color:var(--t); }
+  .type .go::after { content:'必要なものを見る ↓'; }
+  .type[aria-selected="true"] .go::after { content:'✓ 下に表示しています'; }
+
+  details { border:1px solid var(--line); border-radius:12px; background:#fff; }
+  summary { cursor:pointer; padding:13px 16px; font-weight:700; line-height:1.55; }
+  details[open] > summary { border-bottom:1px solid var(--line); }
+  .in { padding:14px 16px 16px; font-size:.95rem; }
+  .in > * + * { margin-top:10px; }
+  details + details { margin-top:10px; }
+
+  table { border-collapse:collapse; width:100%; font-size:.92rem; }
+  th, td { text-align:left; padding:10px 8px; border-bottom:1px solid var(--line); vertical-align:top; line-height:1.55; }
+  th { font-size:.82rem; color:var(--sub); font-weight:700; }
+
+  /* ── タイプごとの中身 ── */
+  .panel { --t:var(--a); --tl:var(--a-l); padding-top:28px; }
+  .js .panel[hidden], .no-app .app-only { display:none; }
+  html:not(.js) .panel { display:block; }
+  .panel > * + * { margin-top:18px; }
+  .p-head { display:flex; gap:14px; align-items:center; border-bottom:3px solid var(--t); padding-bottom:12px; }
+  .p-head h2 { margin:0; }
+  .box { background:#fff; border:1px solid var(--line); border-radius:14px; padding:20px; }
+  .box > * + * { margin-top:12px; }
+  .two { display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+  .answer { background:var(--tl); border-radius:14px; padding:18px 20px; }
+  .answer strong { font-family:var(--head); font-size:1.15rem; color:var(--t); display:block; }
+  .warn { background:var(--warn-l); color:var(--warn); border-radius:12px; padding:14px 16px; font-size:.94rem; }
+  .warn > * + * { margin-top:8px; }
+
+  .two > *, .type > *, .row > * { min-width:0; }
+  .app { display:flex; flex-direction:column; }
+  .app .top { display:flex; gap:12px; align-items:center; }
+  .app .top img { width:52px; height:52px; }
+  .task { font-size:.84rem; font-weight:700; color:var(--t); line-height:1.5; }
+  .app .shot { border:1px solid var(--line); border-radius:8px; }
+  .btn { display:block; width:100%; text-align:center; background:var(--blue); color:#fff; font:700 1.02rem/1.5 'BIZ UDPGothic',sans-serif; text-decoration:none; border:0; border-radius:12px; padding:13px 16px; cursor:pointer; }
+  .btn:hover { background:var(--blue-d); }
+  .btn small { display:block; font-size:.8rem; font-weight:400; }
+  .btn.line { background:#fff; color:var(--blue); box-shadow:inset 0 0 0 2px var(--blue); }
+  .btn.line:hover { background:var(--blue-l); }
+  .btn[disabled] { background:#E3E7EB; color:#5B6875; cursor:not-allowed; }
+  .btn.auto { display:inline-block; width:auto; padding-left:26px; padding-right:26px; }
+  .started { background:var(--b-l); color:#14552F; border-radius:10px; padding:12px 14px; font-size:.92rem; }
+  .cl { font-size:.9rem; }
+  .cl li { overflow-wrap:anywhere; }
+  .cl li + li { margin-top:6px; }
+  .cl-h { font-weight:700; color:var(--blue); font-size:.9rem; }
+
+  .steps { list-style:none; padding:0; counter-reset:s; }
+  .steps > li { counter-increment:s; position:relative; padding:0 0 18px 48px; }
+  .steps > li::before { content:counter(s); position:absolute; left:0; top:0; width:32px; height:32px; border-radius:50%; background:var(--t); color:#fff; font:700 1rem/32px var(--head); text-align:center; }
+  .steps > li:not(:last-child)::after { content:''; position:absolute; left:15px; top:36px; bottom:4px; width:2px; background:var(--line); }
+  .steps > li:last-child { padding-bottom:0; }
+  .steps b.h { display:block; font-size:1.02rem; line-height:1.6; padding-top:2px; }
+  .steps p { font-size:.94rem; }
+  .steps .x { color:#A32020; }
+
+  .folder { border:1px solid var(--line); border-radius:10px; margin-top:10px; max-width:460px; overflow:hidden; font-size:.88rem; background:#fff; }
+  .folder .cap { background:#F1F4F7; padding:7px 12px; font-size:.8rem; color:var(--sub); }
+  .folder .r { display:grid; grid-template-columns:24px 1fr auto; gap:8px; align-items:center; padding:6px 12px; color:#667585; }
+  .folder .r img { width:22px; height:22px; }
+  .folder .r.hit { background:#FFEFD2; color:var(--ink); font-weight:700; box-shadow:inset 4px 0 0 #F39800; }
+
+  .readers { display:grid; grid-template-columns:repeat(3,1fr); gap:10px; }
+  .readers a { border:1.5px solid var(--line); border-radius:10px; padding:10px 14px; text-decoration:none; line-height:1.55; }
+  .readers a:hover { border-color:var(--blue); }
+  .readers span { display:block; font-size:.82rem; color:var(--sub); }
+  select { font:inherit; padding:11px 12px; border:1.5px solid #8A99A8; border-radius:10px; background:#fff; color:var(--ink); width:100%; }
+  .row { display:flex; gap:10px; }
+  .row .btn { flex:none; width:auto; white-space:nowrap; }
+  code { background:#EEF2F5; border-radius:4px; padding:1px 6px; font-size:.9em; overflow-wrap:anywhere; }
+
+  footer { margin-top:52px; background:#F4F1E6; font-size:.86rem; }
+  footer .wrap { display:flex; gap:18px; align-items:center; padding-top:22px; padding-bottom:22px; flex-wrap:wrap; }
+  footer img { width:52px; }
+
+  @media (max-width:760px) {
+    .types, .two, .readers { grid-template-columns:1fr; }
+    .type { padding:14px; row-gap:8px; }
+    h2 { font-size:1.28rem; }
+    header h1 { font-size:1.15rem; }
+    .box { padding:16px; }
+    .find thead { display:none; }
+    .find tr { display:block; padding:10px 0; border-bottom:1px solid var(--line); }
+    .find td { display:block; border:0; padding:1px 0; }
+    .find td[data-l]::before { content:attr(data-l) '：'; color:var(--sub); }
   }
 </style>
 </head>
 <body>
 
 <header>
-  <div class="header-inner">
-    <div class="logo-area">
-      <div class="logo-mark">
-        <svg viewBox="0 0 36 36" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <rect width="36" height="36" rx="8" fill="#005EAD"/>
-          <path d="M8 10h20M8 18h14M8 26h18" stroke="white" stroke-width="2.5" stroke-linecap="round"/>
-          <circle cx="27" cy="26" r="5" fill="#f0a500"/>
-          <path d="M25 26l1.5 1.5L29 24" stroke="white" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
-        </svg>
-      </div>
-      <div class="header-text">
-        <h1>OurDAISY バイリンガルDAISY図書制作アプリ</h1>
-        <p>認定NPO法人 エファジャパン（EFA Japan）</p>
-      </div>
+  <div class="wrap">
+    <img src="img/icon_daisy.png" alt="" width="44" height="44">
+    <div class="t">
+      <p>OurDAISY ボランティアのみなさまへ</p>
+      <h1>アプリとマニュアルのダウンロード</h1>
     </div>
-  </div>
-  <div class="mission-bar">
-    在日外国ルーツの子どもたちへ、母語で読める本を届けるために。<br>
-    このアプリは、バイリンガルDAISY図書の制作・活用に携わるボランティアと団体のために開発されました。
+    <a class="form-link" href="https://efajapan.github.io/ourdaisy-studio/volunteer-form.html" target="_blank" rel="noopener">ボランティアフォームを開く</a>
   </div>
 </header>
 
-<main>
+<main class="wrap">
 
-  <!-- タイプ診断ガイド -->
-  <div class="section-label" id="type-guide" style="background:var(--blue-dark);">
-    🧭 まずは、ご自身のタイプをご確認ください
+<!-- ══ タイプを選ぶ ══ -->
+<section id="type-guide">
+  <h2>あなたのタイプを選んでください</h2>
+  <p>選ぶと、必要なものと手順だけを表示します。<b>アプリのダウンロードが必要なのは、タイプA の方だけです。</b></p>
+
+  <div class="types" role="tablist" aria-label="ボランティアのタイプ">
+    <a class="type a" id="tab-a" href="#a" role="tab" aria-controls="a" aria-selected="false">
+      <span class="badge" aria-hidden="true">A</span>
+      <span class="n"><small>タイプA</small>オールラウンダー</span>
+      <span class="d">翻訳アプリや DAISYアプリを使って、本をつくります。</span>
+      <span class="v"><b>アプリをダウンロードします</b>Windows パソコンと Word が必要です</span>
+      <span class="go"></span>
+    </a>
+    <a class="type b" id="tab-b" href="#b" role="tab" aria-controls="b" aria-selected="false">
+      <span class="badge" aria-hidden="true">B</span>
+      <span class="n"><small>タイプB</small>やさしい日本語の確認</span>
+      <span class="d">AI が訳した日本語を読み、子どもに伝わるように直します。</span>
+      <span class="v"><b>アプリは要りません</b>Word が使える Windows パソコンで作業します</span>
+      <span class="go"></span>
+    </a>
+    <a class="type c" id="tab-c" href="#c" role="tab" aria-controls="c" aria-selected="false">
+      <span class="badge" aria-hidden="true">C</span>
+      <span class="n"><small>タイプC</small>音声の確認</span>
+      <span class="d">できた本の読み上げを聞き、まちがいを知らせます。</span>
+      <span class="v"><b>アプリは要りません</b>パソコンでもスマホでもできます</span>
+      <span class="go"></span>
+    </a>
   </div>
-  <div class="type-intro">
-    OurDAISYのボランティアには、得意分野に応じて3つのタイプがあります。タイプによって、必要なアプリ・マニュアルが異なります。ご自身のタイプに該当するものだけをダウンロードしてください。
-  </div>
 
-  <div class="type-grid">
-
-    <!-- タイプA -->
-    <div class="type-card type-a">
-      <div class="type-badge-row">
-        <div class="type-badge">A</div>
-        <div class="type-name">制作・アプリ担当</div>
-      </div>
-      <div class="type-desc">PCでの原稿作成・アプリ操作が中心。図書制作の核となる工程を担当します。</div>
-      <ul class="type-tasks">
-        <li>①原稿作成：原本のスキャン・OCR（紙の絵本しかない場合のみ・スキャナーが必要）</li>
-        <li>③翻訳アプリの実行：Word原稿→3種類の版</li>
-        <li>④日本語校正：やさしい日本語・標準日本語を整える</li>
-        <li>⑤EPUB作成：電子図書アプリでWord→EPUB（3種類）</li>
-        <li>⑥音声確認：リーダーアプリで読み上げ（TTS）を確認</li>
-      </ul>
-      <div class="type-downloads">
-        <strong>必要なダウンロード：</strong><br>
-        EFA Translator／EFA OurDAISY Bilingual<br>
-        ＋制作マニュアル（全タイプ共通）<br>
-        ＋リーダーアプリ（音声確認用・無料）<br>
-        （EFA OurDaisy OCRは紙原稿しかない場合のみ）
-      </div>
-      <a href="#apps-section" class="type-cta">↓ 対象アプリを見る</a>
+  <details>
+    <summary>タイプがわからない方・複数のタイプの方は、予約した作業の名前で探せます</summary>
+    <div class="in">
+      <p>予約確認メールや、フォームの「マイ作業」に出ている作業の名前を選んでください。</p>
+      <table class="find">
+        <thead><tr><th>予約した作業</th><th>使うもの</th><th>マニュアルで読む章</th></tr></thead>
+        <tbody>
+          <tr><td><a href="#translator">翻訳アプリの実行</a></td><td data-l="使うもの">翻訳アプリ</td><td data-l="読む章">Ch.2・3・5</td></tr>
+          <tr><td><a href="#daisy">DAISY図書アプリの実行</a></td><td data-l="使うもの">DAISYアプリ</td><td data-l="読む章">Ch.2・3・7</td></tr>
+          <tr><td><a href="#b">やさしい日本語の確認</a></td><td data-l="使うもの">Word だけ</td><td data-l="読む章">Ch.3・6</td></tr>
+          <tr><td><a href="#c">音声の確認</a></td><td data-l="使うもの">専用リンク（ブラウザ）だけ</td><td data-l="読む章">Ch.3・8</td></tr>
+          <tr><td><a href="#ocr-section">Word原稿の作成</a>（まれな作業）</td><td data-l="使うもの">OCRアプリとスキャナー</td><td data-l="読む章">Ch.2・3・4、付録F</td></tr>
+        </tbody>
+      </table>
+      <p class="sub">まだ登録していない方は、先に<a href="https://efajapan.github.io/ourdaisy-studio/volunteer-form.html" target="_blank" rel="noopener">ボランティアフォーム</a>から登録してください。はじめての方には、アプリの準備が要らないタイプB をおすすめしています。</p>
     </div>
+  </details>
+</section>
 
-    <!-- タイプB -->
-    <div class="type-card type-b">
-      <div class="type-badge-row">
-        <div class="type-badge">B</div>
-        <div class="type-name">日本語校正担当</div>
-      </div>
-      <div class="type-desc">アプリのインストールは不要です。翻訳アプリが作った「やさしい日本語」版などを読み、子どもが読めるかを確かめて整えます。</div>
-      <ul class="type-tasks">
-        <li>④日本語校正：やさしい日本語・標準日本語を整える</li>
-      </ul>
-      <div class="type-downloads">
-        <strong>必要なダウンロード：</strong><br>
-        アプリは不要ですが、<strong>制作マニュアル</strong>で全体の流れ・著作権ルールをご確認ください。
-      </div>
-      <a href="#manual-section" class="type-cta">↓ マニュアルを見る</a>
-    </div>
+<!-- ══ タイプA ══ -->
+<section class="panel a" id="a" role="tabpanel" aria-labelledby="tab-a">
+  <div class="p-head"><span class="badge" aria-hidden="true">A</span><h2>タイプA：アプリをダウンロードする</h2></div>
 
-    <!-- タイプC -->
-    <div class="type-card type-c">
-      <div class="type-badge-row">
-        <div class="type-badge">C</div>
-        <div class="type-name">音声確認担当</div>
-      </div>
-      <div class="type-desc">無料のリーダーアプリと、音声が聴ける環境があればOK。完成した電子図書をリーダーアプリで再生し、読み間違いがないか確認します。</div>
-      <ul class="type-tasks">
-        <li>⑥音声確認：リーダーアプリで読み上げ（TTS）を確認</li>
-        <li>📚 読んで、みがく：図書館に並んだ本を読み、気づいたことを送る（予約不要・スマホでもできます）</li>
-      </ul>
-      <div class="type-downloads">
-        <strong>必要なダウンロード：</strong><br>
-        <strong>リーダーアプリ（電子図書を再生する無料アプリ）</strong>をお使いの端末に入れてください。音声はこのアプリで再生して確認します。<br>
-        ＋制作マニュアル（TTS確認レポートフォーム同梱）<br>
-        （EFAの制作アプリは不要です）
-      </div>
-      <a href="#reader-section" class="type-cta">↓ リーダーアプリを見る</a>
-      <a href="#manual-section" class="type-cta" style="margin-top:8px;">↓ マニュアルを見る</a>
-    </div>
-
+  <div class="warn" id="not-windows" hidden>
+    <p><b>この端末では、アプリを使えません。</b>アプリは Windows パソコン専用です（スマホ・タブレット・Mac では動きません）。Windows パソコンでこのページを開いてください。</p>
+    <button class="btn line auto" type="button" id="copy-url">このページのアドレスをコピー</button>
   </div>
 
-  <div style="font-size:0.78rem; color:var(--text-light); margin:0 0 40px; line-height:1.8;">
-    ※ タイプの詳細・作業の流れは制作マニュアルの Ch.1、作業の予約・完了報告のしかたは Ch.3 をご覧ください。複数タイプの兼任もご相談いただけます。
+  <p id="apps-section">アプリは<b>作業ごとに1つ</b>です。予約した作業のアプリをダウンロードしてください。両方の作業をする方は、2つとも入れてかまいません。</p>
+
+  <div class="two">
+    <article class="box app" id="translator">
+      <div class="top">
+        <img src="img/icon_translator.png" alt="翻訳アプリのアイコン（橙色の本と「あ」）" width="52" height="52">
+        <div><p class="task">「翻訳アプリの実行」を予約した方</p><h3>翻訳アプリ</h3></div>
+      </div>
+      <p>母語の Word 原稿から、日本語つきの Word を作ります。中国語を含む13言語に対応しています。</p>
+      <a class="btn" data-app="translator" href="https://drive.google.com/drive/folders/1vF6Fk4H_6YUgppnV2RICaH2MALhxZiU3" target="_blank" rel="noopener">翻訳アプリをダウンロード<small data-meta="translator">Windows 用・ZIP ファイル</small></a>
+      <div class="started" data-started="translator" role="status" hidden></div>
+      <p class="sub" data-check="translator" hidden></p>
+      <img class="shot" src="img/screen_translator.webp" alt="翻訳アプリの画面。4つの手順が上から順に並んでいる" width="960" height="725" loading="lazy">
+      <details data-cl="translator" hidden><summary>この版で変わったこと</summary><div class="in cl"></div></details>
+    </article>
+
+    <article class="box app" id="daisy">
+      <div class="top">
+        <img src="img/icon_daisy.png" alt="DAISYアプリのアイコン（青い本と音の波）" width="52" height="52">
+        <div><p class="task">「DAISY図書アプリの実行」を予約した方</p><h3>DAISYアプリ</h3></div>
+      </div>
+      <p>3つの Word から、音声つきの電子図書（EPUB）を作ります。</p>
+      <a class="btn" data-app="daisy" href="https://drive.google.com/drive/folders/1vF6Fk4H_6YUgppnV2RICaH2MALhxZiU3" target="_blank" rel="noopener">DAISYアプリをダウンロード<small data-meta="daisy">Windows 用・ZIP ファイル</small></a>
+      <div class="started" data-started="daisy" role="status" hidden></div>
+      <p class="sub" data-check="daisy" hidden></p>
+      <img class="shot" src="img/screen_daisy.webp" alt="DAISYアプリの画面。4つの手順が上から順に並んでいる" width="960" height="717" loading="lazy">
+      <details data-cl="daisy" hidden><summary>この版で変わったこと</summary><div class="in cl"></div></details>
+    </article>
   </div>
 
-  <!-- アプリダウンロード -->
-    <!-- ══ OCR：ベース原稿作成（任意・少数ケース）══ -->
-  <div class="section-label" id="ocr-section">
-    📷 ベース原稿の作成（任意）
-  </div>
-
-  <div class="app-card" style="margin-bottom:40px;">
-    <div class="card-header">
-      <div class="app-icon">📷</div>
-      <div class="app-name">EFA OurDaisy OCR</div>
-      <div class="app-tagline">スキャンした絵本のPDFから、ベース原稿（Word）を作成</div>
-      <div class="type-chip chip-a">①原稿作成・タイプA向け</div>
-    </div>
-    <div class="card-body">
-      <div class="what-it-does">
-        母語の絵本をスキャンしたPDFを読み込み、文字を読み取って（OCR）Wordファイルとして書き出します。翻訳は行わず、原稿のテキストだけを取り出します。EFA Translator（翻訳アプリ）に渡す<strong>ベース原稿づくりの入口</strong>として使えます。
-      </div>
-      <div class="notice-box" style="background:#FFF8ED;border:2px solid #F0C040;border-radius:12px;padding:14px 16px;font-size:0.84rem;color:#5A3E00;line-height:1.7;">
-        💡 <strong>使いどころ（少数ケース）</strong><br>
-        手元にWord原稿がなく、紙の絵本しかない場合に、日本のボランティアがOCRでベース原稿を作成します。<br>
-        作成した原稿は、<strong>現地スタッフがチェック・最終化</strong>します（OCRの結果は下書きのため、母語のわかる方の確認が必要です）。
-      </div>
-      <ul class="feature-list">
-        <li>ラオス語・クメール語など11言語に対応（OCR＝文字の自動読み取り）</li>
-        <li>完全オフラインで動作（インターネット・課金不要）</li>
-        <li>使う言語の言語パックだけをダウンロードして追加</li>
-        <li>ページ区切り付きWordで出力（確認・修正がしやすい）</li>
-      </ul>
-
-      <div class="version-box">
-        <div class="version-row">
-          <span class="version-badge">Ver 1.0.1</span>
-          <span class="version-date">2026年6月</span>
+  <div class="box" id="after-download">
+    <h3>ダウンロードしたあとの手順（2つのアプリに共通）</h3>
+    <ol class="steps">
+      <li><b class="h">ZIP を右クリックして「すべて展開」を選ぶ</b>
+        <p>ZIP は、パソコンの「ダウンロード」フォルダに入っています。<span class="x">ZIP をダブルクリックして開いた画面からは、アプリを起動できません。</span></p></li>
+      <li><b class="h">展開したフォルダの中のアプリをダブルクリックする</b>
+        <p>青と黄色のヘビの絵が目印です。はじめての起動には10秒ほどかかります。</p>
+        <div class="folder" role="img" aria-label="フォルダの中の例。DLLs、Lib、app などと並んだ EFATranslator を開く">
+          <div class="cap">フォルダの中（翻訳アプリの例）</div>
+          <div class="r"><span>📁</span><span>DLLs</span><span></span></div>
+          <div class="r"><span>📁</span><span>Lib</span><span></span></div>
+          <div class="r hit"><img src="img/exe_icon.png" alt=""><span>EFATranslator</span><span>← これを開く</span></div>
+          <div class="r"><span>📄</span><span>README</span><span></span></div>
         </div>
-        <div class="changelog-title">ご利用にあたって</div>
-        <ul class="changelog-list">
-          <li>Windows 専用です（Mac には対応していません）</li>
-          <li>OCRの結果は下書きです。必ず現地スタッフが最終確認します</li>
-          <li>原本はスキャナーで取り込みます（スマートフォンでの撮影は使えません）</li>
-        </ul>
-      </div>
-
-      <!-- STEP1 本体DL -->
-      <a id="ocr-dl-link" href="#" target="_blank" rel="noopener" class="download-btn">
-        <svg viewBox="0 0 20 20" fill="none"><path d="M10 3v10M6 9l4 4 4-4M3 16h14" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-        STEP 1：アプリ本体をダウンロード
-        <span class="btn-sub">(.zip / OCRエンジン同梱)</span>
-      </a>
-
-      <!-- STEP2 言語パック -->
-      <div style="margin-top:16px;padding-top:18px;border-top:1px solid #E8F1FB;">
-        <div style="font-size:0.82rem;font-weight:700;color:#005EAD;margin-bottom:10px;">📦 STEP 2：言語パックをダウンロード（言語パック＝文字認識用のデータ）</div>
-        <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
-          <select id="ocr-lang-select" style="flex:1;min-width:200px;padding:12px 14px;border:2px solid #C5DEFF;border-radius:10px;font-family:inherit;font-size:0.9rem;color:#1a2a3a;background:#fff;cursor:pointer;">
-            <option value="">— 言語を選んでください —</option>
-          </select>
-          <button id="ocr-lang-dl" disabled style="padding:12px 22px;background:#2a9d5c;color:#fff;border:none;border-radius:10px;font-family:inherit;font-size:0.9rem;font-weight:700;cursor:not-allowed;opacity:.5;white-space:nowrap;">↓ ダウンロード</button>
-        </div>
-        <div id="ocr-lang-status" style="font-size:0.8rem;margin-top:8px;color:#6B7280;"></div>
-        <div style="background:#E8F1FB;border-left:4px solid #005EAD;border-radius:8px;padding:11px 14px;margin-top:12px;font-size:0.82rem;color:#003A70;line-height:1.7;">
-          📁 ダウンロードしたファイル（例：<code style="background:#fff;padding:1px 6px;border-radius:4px;">lao.traineddata</code>）は、アプリと同じ場所の <code style="background:#fff;padding:1px 6px;border-radius:4px;">tessdata</code> フォルダに入れてください。
-        </div>
-      </div>
-    </div>
+        <p class="sub" style="margin-top:8px">DAISYアプリは「EFAOurDaisyBilingual」です。ほかのファイルは、動かしたり消したりしないでください。</p></li>
+      <li><b class="h">Windows の確認画面が出たら「実行」を選ぶ</b>
+        <p>「Windows によって PC が保護されました」と出たときは、「詳細情報」を押すと「実行」が出ます。</p></li>
+      <li><b class="h">はじめての方だけ：「設定」で担当者ID を入れる</b>
+        <p>担当者ID（例：V001）は、登録完了メールに書いてあります。API キーは要りません。</p></li>
+    </ol>
   </div>
 
-<div class="section-label" id="apps-section">
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1v7M3 5l3 3 3-3M1 10h10" stroke="white" stroke-width="1.6" stroke-linecap="round"/></svg>
-    アプリのダウンロード
-  </div>
-
-  <div class="app-grid">
-
-    <!-- 翻訳アプリ -->
-    <div class="app-card">
-      <div class="card-header">
-        <div class="app-icon">📖</div>
-        <div class="app-name">EFA Translator</div>
-        <div class="app-tagline">母語の絵本から、3種類の版を自動生成</div>
-        <div class="type-chip chip-a">③翻訳アプリの実行・タイプA向け</div>
-      </div>
-      <div class="card-body">
-        <div class="what-it-does">
-          Word形式で用意した原稿を読み込み、AIが自動で3種類の版（母語／母語＋やさしい日本語／母語＋標準日本語）のWordファイルを生成します。操作はシンプルで、ファイルを選んでボタンを押すだけです。
-        </div>
-        <ul class="feature-list">
-          <li>母語（翻訳なし）</li>
-          <li>母語＋やさしい日本語（ふりがな付き・6〜8歳向け）</li>
-          <li>母語＋標準日本語（小中学生向け）</li>
-          <li>読み上げハイライト精度を高める文節区切りを自動挿入</li>
-        </ul>
-
-        <div class="version-box">
-          <div class="version-row">
-            <span class="version-badge" id="translator-version">Ver 1.2.26</span>
-            <span class="version-date" id="translator-date">2026年5月11日</span>
-          </div>
-          <div class="changelog-title">今回のバージョンの主な変更点</div>
-          <ul class="changelog-list" id="translator-changelog">
-            <li>翻訳の安定性を向上（タイムアウト対策）</li>
-            <li>ルビ読み誤り検証機能（T4）を追加</li>
-            <li>3言語同時処理から言語別順次処理に変更し長文対応を強化</li>
-          </ul>
-        </div>
-
-        <div style="font-size:0.78rem; color:#1A5C38; background:#EEF8F1; border-radius:8px; padding:8px 12px; margin-bottom:10px; line-height:1.6;">
-          📦 Python のインストールは不要です。ZIP を「すべて展開」→ フォルダの中の「EFATranslator」（青と黄色のヘビの絵）をダブルクリック
-        </div>
-        <a id="translator-dl-link" href="#" onclick="downloadApp('translator', event); return false;" class="download-btn">
-          <svg viewBox="0 0 20 20" fill="none"><path d="M10 3v10M6 9l4 4 4-4M3 16h14" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-          Windows版をダウンロード
-          <span class="btn-sub">(.zip / 1クリックDL)</span>
-        </a>
-      </div>
-    </div>
-
-    <!-- OurDAISYアプリ -->
-    <div class="app-card">
-      <div class="card-header">
-        <div class="app-icon">🎧</div>
-        <div class="app-name">EFA OurDAISY Bilingual</div>
-        <div class="app-tagline">Wordファイルから音声付き電子図書（EPUB）を自動生成</div>
-        <div class="type-chip chip-a">⑤EPUB作成・タイプA向け</div>
-      </div>
-      <div class="card-body">
-        <div class="what-it-does">
-          翻訳アプリで作成したWordファイルを読み込み、読み上げ音声・ページめくり・ふりがな表示に対応したEPUB3形式の電子図書を3種類（母語／母語＋やさしい日本語／母語＋標準日本語）まとめて生成します。
-        </div>
-        <ul class="feature-list">
-          <li>音声読み上げと文字ハイライトが連動</li>
-          <li>ふりがな・画像を自動処理</li>
-          <li>スマートフォン・タブレット・PC対応</li>
-          <li>3種類のバイリンガルEPUBを一括生成</li>
-          <li>挿絵を自動リサイズ（表示環境に最適化）</li>
-        </ul>
-
-        <div class="version-box">
-          <div class="version-row">
-            <span class="version-badge" id="daisy-version">Ver 3.6.31</span>
-            <span class="version-date" id="daisy-date">2026年5月14日</span>
-          </div>
-          <div class="changelog-title">今回のバージョンの主な変更点</div>
-          <ul class="changelog-list" id="daisy-changelog">
-            <li>ひらがな版フレーズ分割の精度向上（Azure非依存化）</li>
-            <li>カタカナ固有名詞の区切り誤りを修正</li>
-            <li>画像リサイズ処理を改善（最大960×720px）</li>
-          </ul>
-        </div>
-
-        <div style="font-size:0.78rem; color:#1A5C38; background:#EEF8F1; border-radius:8px; padding:8px 12px; margin-bottom:10px; line-height:1.6;">
-          📦 Python のインストールは不要です。ZIP を「すべて展開」→ フォルダの中の「EFAOurDaisyBilingual」（青と黄色のヘビの絵）をダブルクリック
-        </div>
-        <a id="daisy-dl-link" href="#" onclick="downloadApp('daisy', event); return false;" class="download-btn">
-          <svg viewBox="0 0 20 20" fill="none"><path d="M10 3v10M6 9l4 4 4-4M3 16h14" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-          Windows版をダウンロード
-          <span class="btn-sub">(.zip / 1クリックDL)</span>
-        </a>
-      </div>
-    </div>
-
-  </div>
-
-  <!-- 音声確認用リーダーアプリ -->
-  <div class="section-label" id="reader-section" style="margin-top:8px;">
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 7v2a1 1 0 001 1h1V6H3a1 1 0 00-1 1zM10 7v2a1 1 0 01-1 1H8V6h1a1 1 0 011 1zM2 7a4 4 0 018 0" stroke="white" stroke-width="1.3" stroke-linecap="round"/></svg>
-    音声確認用リーダーアプリ（無料）
-  </div>
-
-  <div style="background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); padding:22px 28px; margin-bottom:40px;">
-    <div style="display:flex; flex-wrap:wrap; align-items:center; gap:10px; margin-bottom:8px;">
-      <div style="font-size:1rem; font-weight:700; color:var(--blue-dark);">🎧 音声確認（⑥）には、リーダーアプリが必要です</div>
-      <div class="type-chip chip-c">⑥音声確認・タイプC／タイプA向け</div>
-    </div>
-    <div style="font-size:0.83rem; color:var(--text-light); line-height:1.8; margin-bottom:14px;">
-      リーダーアプリは、完成した電子図書（EPUB）を再生する無料のアプリです。音声確認では、このアプリで電子図書を再生し、読み上げを聴きながら確認します。<br>
-      作業を始める前に、お使いの端末に合ったアプリを<strong>1つ</strong>インストールしてください。EFAのアプリ（翻訳アプリ・電子図書アプリ）は、音声確認だけなら不要です。
-    </div>
-    <div style="display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:10px;">
-      <a href="https://apps.microsoft.com/detail/9nfzp1g7m2sc" target="_blank" rel="noopener noreferrer" style="display:block; border:2px solid #C5DEFF; border-radius:10px; padding:12px 14px; text-decoration:none; color:var(--text);">
-        <div style="font-size:0.75rem; color:var(--text-light);">💻 Windows パソコン</div>
-        <div style="font-weight:700; color:var(--blue);">Thorium Reader →</div>
-        <div style="font-size:0.72rem; color:var(--text-light);">Microsoft Store（無料）</div>
-      </a>
-      <a href="https://apps.apple.com/gb/app/dolphin-easyreader/id1161662515" target="_blank" rel="noopener noreferrer" style="display:block; border:2px solid #C5DEFF; border-radius:10px; padding:12px 14px; text-decoration:none; color:var(--text);">
-        <div style="font-size:0.75rem; color:var(--text-light);">📱 iPhone／iPad</div>
-        <div style="font-weight:700; color:var(--blue);">EasyReader →</div>
-        <div style="font-size:0.72rem; color:var(--text-light);">App Store（無料）</div>
-      </a>
-      <a href="https://play.google.com/store/apps/details?id=com.colibrio.reader" target="_blank" rel="noopener noreferrer" style="display:block; border:2px solid #C5DEFF; border-radius:10px; padding:12px 14px; text-decoration:none; color:var(--text);">
-        <div style="font-size:0.75rem; color:var(--text-light);">📱 Android</div>
-        <div style="font-weight:700; color:var(--blue);">Colibrio Reader →</div>
-        <div style="font-size:0.72rem; color:var(--text-light);">Google Play（無料）</div>
-      </a>
-    </div>
-    <div style="font-size:0.78rem; color:#5A4000; margin-top:12px; padding:10px 14px; background:#FFF8E8; border-left:3px solid #F0C040; border-radius:4px; line-height:1.6;">
-      ⚠️ Androidでは、EasyReaderを使わないでください。再生を始めて約1分で止まる不具合があります。<br>
-      確認結果は「TTS（音声読み上げ）確認レポートフォーム」に記入します。フォームは、下の制作マニュアルのZIPに入っています。
-    </div>
-  </div>
-
-  <!-- マニュアルダウンロード -->
-  <div class="section-label" id="manual-section" style="margin-top:8px;">
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M2 1h8v10H2zM4 4h4M4 6h4M4 8h2" stroke="white" stroke-width="1.3" stroke-linecap="round"/></svg>
-    制作マニュアル
-  </div>
-
-  <div style="background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); display:flex; flex-wrap:wrap; align-items:center; gap:20px; padding:22px 28px; margin-bottom:40px;">
-    <div style="flex:1; min-width:220px;">
-      <div style="font-size:1rem; font-weight:700; color:var(--blue-dark); margin-bottom:6px; display:flex; align-items:center; gap:10px;">
-        📘 EFA バイリンガルDAISY図書 制作マニュアル
-        <span style="font-size:0.72rem; background:var(--blue); color:white; padding:2px 9px; border-radius:10px; font-weight:700;">最新版</span>
-        <span style="font-size:0.72rem; background:var(--text-light); color:white; padding:2px 9px; border-radius:10px; font-weight:700;">全タイプ共通</span>
-      </div>
-      <div style="font-size:0.83rem; color:var(--text-light); line-height:1.8;">
-        Word原稿の作成からEPUB出力まで、全工程の操作手順を解説します。<br>
-        APIキーの取得方法・著作権ルール・絶対ルールも収録しています。
-      </div>
-      <div style="font-size:0.75rem; color:var(--text-light); margin-top:8px; display:flex; gap:16px; flex-wrap:wrap;">
-        <span id="manual-version" style="font-weight:600; color:var(--blue);">EFAManual_PROD_v2_0（最新版）</span>
-        <span>形式：ZIP（Word .docx 2ファイル同梱）</span>
-        <span>対象：全ボランティアタイプ共通（A・B・C）</span>
-        <span class="release-updated"></span>
-      </div>
-      <div style="font-size:0.78rem; color:#5A4000; margin-top:12px; padding:10px 14px; background:#FFF8E8; border-left:3px solid #F0C040; border-radius:4px; line-height:1.6;">
-        💡 ボタンを押すと <strong>ZIPファイル</strong> がダウンロードされます。<br>
-        ZIPを展開すると、以下の3ファイルが入っています：<br>
-        ・<strong>EFAManual_PROD_v[最新版].docx</strong>（制作マニュアル本体）<br>
-        ・<strong>TTS（音声読み上げ）確認レポートフォーム.docx</strong><br>
-        ・<strong>EFAGuide_StartUp</strong>（スタートガイド PDF）
-      </div>
-    </div>
-    <div style="flex-shrink:0; display:flex; flex-direction:column; gap:6px; align-items:stretch;">
-      <a id="manual-dl-link" href="#" onclick="downloadManualSet(event); return false;" class="download-btn" style="white-space:nowrap; padding:12px 20px; font-size:0.88rem;">
-        <svg viewBox="0 0 20 20" fill="none" style="width:18px;height:18px;"><path d="M10 3v10M6 9l4 4 4-4M3 16h14" stroke="white" stroke-width="1.8" stroke-linecap="round"/></svg>
-        マニュアル＋TTSレポートをDL（ZIP）
-      </a>
-      <a id="manual-folder-fallback" href="https://drive.google.com/drive/folders/1c6fu1-fAN9OY7-RLYvMuy-0fBE4XlTF4" target="_blank" rel="noopener noreferrer" style="font-size:0.72rem; color:var(--blue); text-align:center; text-decoration:underline; line-height:1.4;">
-        うまくDLできない場合はこちら<br>（フォルダから手動DL）
-      </a>
-    </div>
-  </div>
-
-
-
-  <!-- 対象・目的 -->
-  <div class="section-label">
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><circle cx="6" cy="6" r="5" stroke="white" stroke-width="1.5"/><path d="M6 4v4M6 8.5v.5" stroke="white" stroke-width="1.5" stroke-linecap="round"/></svg>
-    このアプリについて
-  </div>
-
-  <div class="info-grid">
-    <div class="info-card">
-      <h3>
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="7" r="3" stroke="#005EAD" stroke-width="1.5"/><path d="M3 16c0-3.314 2.686-6 6-6s6 2.686 6 6" stroke="#005EAD" stroke-width="1.5" stroke-linecap="round"/></svg>
-        だれのためのアプリですか？
-      </h3>
+  <div class="two">
+    <div class="box">
+      <h3>前の版から入れかえる方</h3>
       <ul>
-        <li>バイリンガルDAISY図書の制作に携わるボランティア</li>
-        <li>外国ルーツの子ども支援に取り組む団体・学校</li>
-        <li>多言語絵本の読み聞かせ活動をしているグループ</li>
-        <li>エファジャパンの制作協力者・現地パートナー</li>
+        <li>手順は上の1〜3と同じです。担当者ID は引き継がれます。</li>
+        <li>2026年12月に画面を新しくしました。操作の順番は、これまでと同じです。</li>
+        <li>作業の途中でも、新しい版で続けられます。</li>
+        <li>新しい版が動いたら、古いフォルダは消してかまいません。</li>
       </ul>
     </div>
-    <div class="info-card">
-      <h3>
-        <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><path d="M9 2l1.8 5H16l-4.2 3 1.6 5L9 12l-4.4 3 1.6-5L2 7h5.2z" stroke="#005EAD" stroke-width="1.5" stroke-linejoin="round"/></svg>
-        何のために使いますか？
-      </h3>
-      <p>
-        ラオス・カンボジア・ネパール・ミャンマーなどの言語で書かれた絵本を、日本で暮らす外国ルーツの子どもたちが読めるよう、音声付きバイリンガル電子図書（DAISY図書）に変換するために使います。特別な技術知識がなくても、手順に沿って操作するだけで制作できます。
-      </p>
+    <div class="box">
+      <h3>はじめて使う方</h3>
+      <ul>
+        <li>Windows 10／11、Word 2016 以降、インターネット、空き容量 500MB が必要です。</li>
+        <li>フォント「<a href="https://fonts.google.com/specimen/BIZ+UDPGothic" target="_blank" rel="noopener">BIZ UDPGothic</a>」（無料）を入れてください。</li>
+        <li>Python など、ほかのソフトは要りません。費用もかかりません。</li>
+      </ul>
     </div>
   </div>
 
-  <!-- 独自制作・ライブラリ公開セクション -->
-  <div class="section-label">
-    <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 1l1.5 3.5H11L8 7l1 4-3-2-3 2 1-4-3-2.5h3.5z" stroke="white" stroke-width="1.2" stroke-linejoin="round"/></svg>
-    独自制作・ライブラリへの参加
+  <div class="box">
+    <h3>作業でまちがえやすいところ</h3>
+    <ul>
+      <li><b>保存先は選ばなくて大丈夫です。</b>デスクトップの「OurDAISY作業」フォルダに自動で入ります。</li>
+      <li><b>EPUB を開いて確かめる必要はありません。</b>DAISYアプリが自動で点検します。「要確認」と出たら、提出せずに作り直してください。</li>
+      <li><b>先にファイルを作業フォルダへ入れ、そのあとで完了報告</b>を送ります。逆にすると、次の人にファイルが届きません。</li>
+    </ul>
+    <p class="sub">読むところ：<a href="#manual-section">スタートガイド P7</a>、制作マニュアル Ch.2・Ch.3 と、翻訳は Ch.5、DAISY は Ch.7。</p>
   </div>
 
-  <div style="background:var(--white); border-radius:var(--radius); box-shadow:var(--shadow); overflow:hidden; margin-bottom:40px;">
-
-    <div style="background:linear-gradient(135deg,#005EAD,#00407a); color:white; padding:24px 28px;">
-      <div style="font-size:1.05rem; font-weight:700; margin-bottom:8px; display:flex; align-items:center; gap:10px;">
-        <span style="font-size:1.4rem;">🌏</span>
-        エファの図書以外の言語・原著でもDAISY図書を作れます
+  <details id="ocr-section">
+    <summary>「Word原稿の作成」を予約した方へ：OCRアプリ（まれな作業です）</summary>
+    <div class="in">
+      <p>紙の絵本しかないときに、スキャンした PDF から文字を読み取り、Word の下書きを作るアプリです。ほとんどの本は原稿がそろっているため、この作業は要りません。</p>
+      <div class="warn"><b>このアプリだけは、先に Python を入れる必要があります。</b>制作マニュアルの付録F の手順で入れてから、フォルダの中の「setup_EFAOurDaisyOCR」を実行してください。</div>
+      <ul>
+        <li>Windows 専用です。原本はスキャナーで取り込みます（スマホの写真は使えません）。</li>
+        <li>読み取れる言語は、下の一覧にある11言語です。</li>
+        <li>結果は下書きです。文字化けは無理に直さなくてかまいません。現地スタッフが確認します。</li>
+      </ul>
+      <p><b>1. アプリをダウンロードする</b></p>
+      <a class="btn auto" id="ocr-dl-link" href="#ocr-section" rel="noreferrer">OCRアプリをダウンロード<small>v1.0.1・約93MB・Windows 用 ZIP</small></a>
+      <p class="sub">「ウイルス スキャンを実行できません」という画面が出たら、ファイルが大きいためです。「このままダウンロード」を押してください。</p>
+      <p><label for="ocr-lang-select"><b>2. 本の言語のデータをダウンロードする</b></label></p>
+      <div class="row">
+        <select id="ocr-lang-select"><option value="">言語を選んでください</option></select>
+        <button class="btn" id="ocr-lang-dl" type="button" disabled>ダウンロード</button>
       </div>
-      <div style="font-size:0.86rem; opacity:0.9; line-height:1.8;">
-        このアプリは多様な言語に対応しています。エファジャパンを通じて提供された原著（著作権許諾取得済み）だけでなく、<strong style="color:#ffd166;">ご自身で用意した原著を使ってDAISY図書を制作することも可能です。</strong>
-      </div>
+      <p class="sub">ダウンロードしたファイル（例：<code>lao.traineddata</code>）は、アプリのフォルダの中の <code>tessdata</code> フォルダに入れます。</p>
     </div>
+  </details>
 
-    <div style="padding:24px 28px; display:flex; flex-wrap:wrap; gap:20px;">
+  <p class="sub">タイプA の方は、<a href="#b">やさしい日本語の確認</a>と<a href="#c">音声の確認</a>も担当できます。どちらもアプリは要りません。</p>
+</section>
 
-      <div style="background:var(--blue-light); border-radius:12px; padding:18px 20px; flex:1; min-width:240px;">
-        <div style="font-size:0.85rem; font-weight:700; color:var(--blue); margin-bottom:10px; display:flex; align-items:center; gap:8px;">
-          <span>📋</span> 制作にあたっての条件
-        </div>
-        <div style="font-size:0.83rem; color:var(--text-light); line-height:1.85;">
-          独自に原著を使ってDAISY図書を制作する場合は、<strong style="color:var(--text);">原著の著作者（または権利者）から許諾を得ていただく必要があります。</strong><br><br>
-          許諾書のひな型はエファジャパンから無料で提供します。ひな型に沿って著作者と合意いただければ、どなたでも制作できます。
-        </div>
-      </div>
+<!-- ══ タイプB ══ -->
+<section class="panel b" id="b" role="tabpanel" aria-labelledby="tab-b">
+  <div class="p-head"><span class="badge" aria-hidden="true">B</span><h2>タイプB：やさしい日本語の確認</h2></div>
+  <div class="answer"><strong>アプリのダウンロードは要りません。</strong>Word が使える Windows パソコンで作業します。</div>
 
-      <div style="background:#f0f9f4; border-radius:12px; padding:18px 20px; border:1px solid #a8dfc0; flex:1; min-width:240px;">
-        <div style="font-size:0.85rem; font-weight:700; color:var(--green,#2a9d5c); margin-bottom:10px; display:flex; align-items:center; gap:8px;">
-          <span>📚</span> エファのライブラリーに掲載できます
-        </div>
-        <div style="font-size:0.83rem; color:var(--text-light); line-height:1.85;">
-          制作した DAISY 図書は、締結した許諾書をエファジャパンにご提示いただくことで、<strong style="color:var(--text);">OurDAISY バイリンガルライブラリーに掲載・公開することが可能です。</strong><br><br>
-          より多くの外国ルーツの子どもたちに届けることができます。<br>
-          <a href="https://ourdaisy.efa-japan.org/"
-             style="color:#2a9d5c; font-size:0.8rem; font-weight:700; display:inline-flex; align-items:center; gap:4px; margin-top:6px; text-decoration:none;">
-            → OurDAISY ライブラリーを見る ↗
-          </a>
-        </div>
-      </div>
-
-    </div>
-
-    <div style="padding:0 28px 24px;">
-      <div style="background:var(--accent-light,#fff8e8); border-radius:10px; padding:14px 18px; border-left:4px solid var(--accent,#f0a500); display:flex; gap:12px; align-items:flex-start;">
-        <span style="font-size:1.2rem; flex-shrink:0;">⚠️</span>
-        <div style="font-size:0.82rem; color:var(--text-light,#4a5a6a); line-height:1.8;">
-          <strong style="color:var(--text,#1a2a3a);">著作権許諾なしでの制作・公開はできません。</strong>
-          著作者の許諾を得ずにDAISY図書を制作・配布することは著作権法違反となる場合があります。
-          許諾書ひな型のご請求・ご相談は
-          エファジャパン事務局（制作協力者のみ・口頭でご案内します）
-          までお気軽にご連絡ください。
-        </div>
-      </div>
-    </div>
-
+  <div class="box">
+    <h3>作業の流れ</h3>
+    <ol class="steps">
+      <li><b class="h">はじめに1回だけ：Word の自動修正をオフにする</b>
+        <p>「ファイル」→「オプション」→「文章校正」→「オートコレクトのオプション」で、「入力中に自動修正する」のチェックを外します。続けて「オートフォーマット」タブの「日本語と英語の間の不要なスペースを削除する」も外します。</p></li>
+      <li><b class="h">予約確認メールの作業フォルダから、Word を2つダウンロードする</b>
+        <p>名前の終わりが「_日本語（やさしい）」と「_日本語（標準）」のファイルです。母語だけのファイルは使いません。</p></li>
+      <li><b class="h">読んで直し、上書き保存する</b>
+        <p>「やさしい」はじっくり、「標準」は決まった4点だけを見ます。ファイル名は変えません。</p></li>
+      <li><b class="h">作業フォルダに戻してから、フォームで完了報告を送る</b>
+        <p>同じ名前があると聞かれたら「置き換える」を選びます。</p></li>
+    </ol>
   </div>
 
-  <!-- 著作権・注意事項 -->
-  <div class="notice-box">
-    <h3>
-      <svg width="18" height="18" viewBox="0 0 18 18" fill="none"><circle cx="9" cy="9" r="7.5" stroke="#f0a500" stroke-width="1.5"/><path d="M9 8v5M9 6v.5" stroke="#f0a500" stroke-width="1.8" stroke-linecap="round"/></svg>
-      ご利用にあたっての注意事項
-    </h3>
-    <div class="notice-grid">
-      <div class="notice-item">
-        <h4>📋 著作権について</h4>
-        <p>両アプリの著作権は認定NPO法人エファジャパン（EFA Japan）に帰属します。© 2026 EFA Japan. All rights reserved.</p>
+  <div class="box">
+    <h3>変えてはいけない3つ</h3>
+    <ul>
+      <li><b>半角スペース</b>：読み上げの区切りの目印です。消したり足したりしません。</li>
+      <li><b>助詞の「は」「へ」「を」</b>：「わ」「え」「お」に書きかえません。</li>
+      <li><b>ふりがなの形</b>：「学校（がっこう）」のまま残します。1文字ずつに分けません。</li>
+    </ul>
+    <p class="sub">読むところ：<a href="#manual-section">スタートガイド P5</a>、制作マニュアル Ch.3・Ch.6。</p>
+  </div>
+</section>
+
+<!-- ══ タイプC ══ -->
+<section class="panel c" id="c" role="tabpanel" aria-labelledby="tab-c">
+  <div class="p-head"><span class="badge" aria-hidden="true">C</span><h2>タイプC：音声の確認</h2></div>
+  <div class="answer"><strong>アプリのダウンロードは要りません。</strong>予約確認メールの「専用リンク」を開いて聞きます。パソコンでもスマホでもできます。2026年12月から、リーダーアプリなしで聞けるようになりました。</div>
+
+  <div class="box">
+    <h3>作業の流れ（おすすめ）</h3>
+    <ol class="steps">
+      <li><b class="h">専用リンクを開く</b>
+        <p>予約確認メールのリンクか、フォームの「マイ作業」→「🔊 聞いて確かめる」から開きます。</p></li>
+      <li><b class="h">3つの版を1つずつ聞く</b>
+        <p>「▶ よむ」で1ページずつ聞けます。</p></li>
+      <li><b class="h">気づいたら、その場で送る</b>
+        <p>「📝 気づいたことを送る」を押すと、本の下に書く欄が開きます。声は止まりません。迷ったときも送ってください。</p></li>
+      <li><b class="h">フォームで完了報告を送る</b>
+        <p>その場で送った内容は、書き直さなくて大丈夫です。</p></li>
+    </ol>
+    <a class="btn auto" href="https://efajapan.github.io/ourdaisy-studio/volunteer-form.html" target="_blank" rel="noopener">ボランティアフォームを開く</a>
+    <p class="sub">読むところ：<a href="#manual-section">スタートガイド P6</a>、制作マニュアル Ch.3・Ch.8。</p>
+  </div>
+
+  <div class="box">
+    <h3>予約なしでもできます：「読んで、みがく」</h3>
+    <p>図書館に並んだ本を読み、気づいたことを「かんそう」から送ります。フォームのホーム画面の「📚 公開された本を読んで、みがく」から始めてください。</p>
+  </div>
+
+  <details id="reader-section">
+    <summary>リーダーアプリで聞きたい方へ（これまでの方法）</summary>
+    <div class="in">
+      <p>専用リンクで聞く方は、ここは読まなくて大丈夫です。</p>
+      <ol>
+        <li>お使いの端末に合うリーダーアプリ（無料）を1つ入れます。</li>
+        <li>予約確認メールの作業フォルダから、電子図書（EPUB）をダウンロードして開きます。</li>
+        <li>気づいたことは、完了報告の「気になったこと」に書きます。Word の確認レポートは、出しても出さなくてもかまいません。</li>
+      </ol>
+      <div class="readers">
+        <a href="https://apps.microsoft.com/detail/9nfzp1g7m2sc" target="_blank" rel="noopener"><span>Windows パソコン</span><b>Thorium Reader</b><span>Microsoft Store</span></a>
+        <a href="https://apps.apple.com/gb/app/dolphin-easyreader/id1161662515" target="_blank" rel="noopener"><span>iPhone・iPad</span><b>EasyReader</b><span>App Store</span></a>
+        <a href="https://play.google.com/store/apps/details?id=com.colibrio.reader" target="_blank" rel="noopener"><span>Android</span><b>Colibrio Reader</b><span>Google Play</span></a>
       </div>
-      <div class="notice-item">
-        <h4>🚫 改変・再配布の禁止</h4>
-        <p>アプリの改変・逆コンパイル・再配布は禁止されています。制作目的以外の使用、および第三者への転送はお控えください。</p>
-      </div>
-      <div class="notice-item">
-        <h4>💻 動作環境</h4>
-        <p>Windows 10 / 11（64bit）対応。<strong>Python のインストールは不要</strong>です（アプリに入っています）。ZIP を右クリック →「すべて展開」し、できたフォルダの中の「EFATranslator」（DAISYアプリは「EFAOurDaisyBilingual」）をダブルクリックして起動します。初回は準備のため10秒ほどかかります。インターネット接続が必要です。</p>
-      </div>
-      <div class="notice-item">
-        <h4>📖 マニュアルについて</h4>
-        <p>アプリの使い方は下記の制作マニュアルをご参照ください。マニュアルはアプリとあわせてダウンロードできます。</p>
-      </div>
+      <div class="warn">Android では EasyReader を使わないでください。再生を始めて約1分で止まる不具合があります。</div>
+    </div>
+  </details>
+</section>
+
+<!-- ══ マニュアル ══ -->
+<section id="manual-section">
+  <h2>ガイドとマニュアル（全員）</h2>
+  <p>先にスタートガイドを読み、くわしい操作はマニュアルの自分の章で確かめます。全部を読む必要はありません。</p>
+  <div class="two" style="margin-top:16px">
+    <div class="box">
+      <p class="task" style="color:var(--blue)">はじめに読む</p>
+      <h3>スタートガイド</h3>
+      <p>全8ページ、10分ほどで読めます。スマホでも開けます。</p>
+      <a class="btn" id="guide-link" href="https://drive.google.com/drive/folders/1c6fu1-fAN9OY7-RLYvMuy-0fBE4XlTF4" target="_blank" rel="noopener">スタートガイドを開く<small data-meta="guide">PDF</small></a>
+    </div>
+    <div class="box">
+      <p class="task" style="color:var(--blue)">作業のときに見る</p>
+      <h3>制作マニュアル</h3>
+      <p>作業ごとの手順と、困ったときの対処をまとめた Word ファイルです。</p>
+      <a class="btn" id="manual-dl-link" href="https://drive.google.com/drive/folders/1c6fu1-fAN9OY7-RLYvMuy-0fBE4XlTF4" target="_blank" rel="noopener">マニュアルをダウンロード<small data-meta="manual">ZIP ファイル</small></a>
+      <div class="started" data-started="manual" role="status" hidden></div>
+      <p class="sub">ZIP を右クリックして「すべて展開」すると、マニュアル、スタートガイド、音声確認のレポート用紙（使わなくてもかまいません）が入っています。</p>
     </div>
   </div>
+</section>
+
+<!-- ══ 困ったとき ══ -->
+<section id="trouble">
+  <h2>困ったときは</h2>
+  <div style="margin-top:14px">
+    <details><summary>ダウンロードが始まらない</summary><div class="in">
+      <p>こちらのフォルダを開き、ファイルを右クリックして「ダウンロード」を選んでください。</p>
+      <p><a id="apps-folder" href="https://drive.google.com/drive/folders/1vF6Fk4H_6YUgppnV2RICaH2MALhxZiU3" target="_blank" rel="noopener">アプリのフォルダを開く</a>　／　<a id="manual-folder" href="https://drive.google.com/drive/folders/1c6fu1-fAN9OY7-RLYvMuy-0fBE4XlTF4" target="_blank" rel="noopener">マニュアルのフォルダを開く</a></p>
+    </div></details>
+    <details class="app-only"><summary>「ZIP ファイルを展開してから」と出て、アプリが開かない</summary><div class="in"><p>ZIP を開いただけの画面から起動しています。ZIP を右クリックして「すべて展開」を選び、できたフォルダの中のアプリを開いてください。</p></div></details>
+    <details class="app-only"><summary>展開のときに「パスが長すぎます」と出る</summary><div class="in"><p><code>C:\OurDAISY</code> のような短い場所に ZIP を移してから、もう一度展開してください。</p></div></details>
+    <details class="app-only"><summary>「Windows によって PC が保護されました」と出る</summary><div class="in"><p>「詳細情報」を押し、表示された「実行」を押してください。</p></div></details>
+    <details class="app-only"><summary>「スマート アプリ コントロールが…ブロックしました」と出る</summary><div class="in"><p>古い版を使っています。このページから新しい版を入れ直してください。</p></div></details>
+    <details class="app-only"><summary>「このパソコンでは、アプリを使えないようです」と出る</summary><div class="in"><p>会社や学校のパソコンでは、決まりによって動かないことがあります。ご自宅のパソコンで試すか、アプリの要らない<a href="#b">やさしい日本語の確認</a>や<a href="#c">音声の確認</a>をお選びください。</p></div></details>
+    <details class="app-only"><summary>ダブルクリックしても何も出ない</summary><div class="in"><p>はじめての起動には10秒ほどかかります。続けてダブルクリックせず、少し待ってください。それでも開かないときは、パソコンを再起動してからもう一度お試しください。</p></div></details>
+  </div>
+  <p style="margin-top:14px">解決しないときは、<a href="https://efajapan.github.io/ourdaisy-studio/volunteer-form.html" target="_blank" rel="noopener">ボランティアフォーム</a>の「困ったときは」からお知らせください。</p>
+</section>
+
+<!-- ══ 団体の方・利用条件 ══ -->
+<section id="about">
+  <h2>そのほかのご案内</h2>
+  <div style="margin-top:14px">
+    <details><summary>ご自身で用意した絵本で、DAISY図書を作りたい方・団体へ</summary><div class="in">
+      <p>エファジャパンが用意した本のほかに、ご自身で用意した原著からも制作できます。その場合は、<b>原著の著作者（または権利者）の許諾が必要です。</b>許諾のない制作・配布は、著作権法に違反することがあります。</p>
+      <p>許諾書のひな型は、エファジャパンが無料で提供します。ご希望の方は、事務局へご相談ください。</p>
+      <p>許諾書をご提示いただければ、できた本を <a href="https://ourdaisy.efa-japan.org/" target="_blank" rel="noopener">OurDAISY ライブラリ</a>に掲載することもできます。</p>
+    </div></details>
+    <details><summary>アプリの利用条件と著作権</summary><div class="in">
+      <p>アプリの著作権は、認定NPO法人 エファジャパン（EFA Japan）に帰属します。改変・逆コンパイル・再配布、制作目的以外での使用、第三者への転送はお控えください。</p>
+    </div></details>
+  </div>
+</section>
 
 </main>
 
 <footer>
-  <p>認定NPO法人 エファジャパン（EFA Japan）</p>
-  <p>〒102-0074 東京都千代田区九段南3-2-2 九段宝生ビル3階　TEL: 03-3263-0337</p>
-  <p style="margin-top:8px;"><a href="https://www.efa-japan.org">https://www.efa-japan.org</a> ｜ <a href="https://ourdaisy.efa-japan.org/">OurDAISY プロジェクト</a></p>
-  <p style="margin-top:10px; font-size:0.72rem; opacity:0.6;">© 2026 EFA Japan. このページの内容・アプリは無断転載・改変を禁じます。</p>
+  <div class="wrap">
+    <img src="img/efa_logo.png" alt="エファジャパン">
+    <div>
+      <p>認定NPO法人 エファジャパン（EFA Japan）　〒102-0074 東京都千代田区九段南3-2-2 九段宝生ビル3階　<span class="nb">TEL 03-3263-0337</span></p>
+      <p><a href="https://www.efa-japan.org">エファジャパン公式サイト</a>　／　<a href="https://ourdaisy.efa-japan.org/">OurDAISY ライブラリ</a>　© 2026 EFA Japan</p>
+    </div>
+  </div>
 </footer>
 
 <script>
-// releases.json を GitHub Pages から取得して表示を動的更新
-const RELEASES_URL = 'https://raw.githubusercontent.com/EfaJapan/ourdaisy-bilingual-updates/main/releases.json';
+'use strict';
+const $ = function (s) { return document.querySelector(s); };
+const $$ = function (s) { return Array.from(document.querySelectorAll(s)); };
 
-// マニュアルセットZIPのDL URL（loadReleases() で取得後に保持）
-const MANUAL_FOLDER_FALLBACK = 'https://drive.google.com/drive/folders/1c6fu1-fAN9OY7-RLYvMuy-0fBE4XlTF4';
-let MANUAL_URLS = { set: null, folder: MANUAL_FOLDER_FALLBACK };
+/* ══ タイプの切り替え ══
+   #a #b #c のほか、以前からの目印（#apps-section など）や、パネルの中の目印でも開く */
+const TYPES = ['a', 'b', 'c'];
+const STORE = 'ourdaisy-dl-type';
 
-// アプリZIPのDL URL（loadReleases() で取得後に保持）
-const APPS_FOLDER_FALLBACK = 'https://drive.google.com/drive/folders/1vF6Fk4H_6YUgppnV2RICaH2MALhxZiU3';
-let APP_URLS = {
-  translator: { zip: null, folder: APPS_FOLDER_FALLBACK },
-  daisy:      { zip: null, folder: APPS_FOLDER_FALLBACK }
+function selectType(t) {
+  TYPES.forEach(function (k) {
+    const on = k === t;
+    document.getElementById(k).hidden = !on;
+    const tab = document.getElementById('tab-' + k);
+    tab.setAttribute('aria-selected', on ? 'true' : 'false');
+    tab.tabIndex = on || (!t && k === 'a') ? 0 : -1;
+  });
+  // アプリの困りごとは、アプリを使わないタイプB・C には出さない
+  $('#trouble').classList.toggle('no-app', t === 'b' || t === 'c');
+  if (t) { try { localStorage.setItem(STORE, t); } catch (e) { /* 保存できなくても動く */ } }
+}
+
+// 目印の場所をひらいて表示する
+function goTo(id, scroll) {
+  const el = id && document.getElementById(id);
+  if (!el) return false;
+  const panel = el.closest('.panel');
+  if (panel) selectType(panel.id);
+  if (el.tagName === 'DETAILS') el.open = true;
+  if (scroll) el.scrollIntoView();
+  return true;
+}
+
+document.addEventListener('click', function (ev) {
+  const a = ev.target.closest('a[href^="#"]');
+  if (!a || ev.ctrlKey || ev.metaKey || ev.shiftKey) return;
+  const id = a.getAttribute('href').slice(1);
+  if (goTo(id, true)) {
+    ev.preventDefault();
+    history.pushState(null, '', '#' + id);
+  }
+});
+$('.types').addEventListener('keydown', function (ev) {
+  const i = TYPES.indexOf((document.activeElement.id || '').replace('tab-', ''));
+  if (i < 0) return;
+  if (ev.key === ' ') { ev.preventDefault(); document.activeElement.click(); return; }
+  const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 }[ev.key];
+  if (!d) return;
+  ev.preventDefault();
+  document.getElementById('tab-' + TYPES[(i + d + 3) % 3]).focus();
+});
+window.addEventListener('popstate', function () { goTo(location.hash.slice(1), true); });
+
+(function () {
+  let saved = null;
+  try { saved = localStorage.getItem(STORE); } catch (e) { /* 使えない環境 */ }
+  selectType(TYPES.indexOf(saved) >= 0 ? saved : null);
+  if (location.hash) goTo(location.hash.slice(1), true);
+})();
+
+/* ══ Windows 以外の端末への案内 ══ */
+if (!/Windows NT/.test(navigator.userAgent)) $('#not-windows').hidden = false;
+$('#copy-url').addEventListener('click', function () {
+  const url = location.origin + location.pathname + '#a';
+  const btn = this;
+  const done = function () { btn.textContent = 'コピーしました'; };
+  const manual = function () { window.prompt('このアドレスをコピーしてください', url); };
+  if (navigator.clipboard) navigator.clipboard.writeText(url).then(done, manual); else manual();
+});
+
+/* ══ releases.json（GAS が書き込む）を読み、版・リンク・変更点を入れる ══
+   読めないときは、HTML に書いてあるフォルダへのリンクがそのまま使える */
+const RELEASES_URLS = [
+  'https://raw.githubusercontent.com/EfaJapan/ourdaisy-bilingual-updates/main/releases.json',
+  'releases.json'
+];
+const APP_LABEL = {
+  translator: { name: '翻訳アプリ', title: 'OurDAISY 翻訳アプリ' },
+  daisy: { name: 'DAISYアプリ', title: 'OurDAISY DAISYアプリ' }
 };
 
-// "2026-07-08" → "2026年7月8日" に変換（GAS updated フィールド用）
 function formatDateJp(ymd) {
-  if (!ymd) return '';
-  const m = String(ymd).match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
-  if (!m) return ymd; // 想定外の形式はそのまま表示
-  return m[1] + '年' + parseInt(m[2], 10) + '月' + parseInt(m[3], 10) + '日';
+  const m = String(ymd || '').match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+  return m ? m[1] + '年' + (+m[2]) + '月' + (+m[3]) + '日' : '';
+}
+function setMeta(key, parts) {
+  const el = $('[data-meta="' + key + '"]');
+  if (el) el.textContent = parts.filter(Boolean).join('・');
+}
+// ZIP の直接のリンクにする（同じタブで開く＝そのままダウンロードが始まる）
+function setZip(a, url) {
+  a.href = toUcontentUrl(url);
+  a.removeAttribute('target');
+  a.rel = 'noreferrer'; // 参照元を送ると、大きいファイルで Google の確認画面をはさむことがある
+  a.dataset.direct = '1';
+}
+
+async function fetchReleases() {
+  for (const u of RELEASES_URLS) {
+    try {
+      // 更新の直後に古い内容が出ないよう、毎回取り直す
+      const res = await fetch(u + '?t=' + Date.now(), { cache: 'no-store' });
+      if (res.ok) return await res.json();
+    } catch (e) { /* 次の場所を試す */ }
+  }
+  return null;
 }
 
 async function loadReleases() {
-  try {
-    // キャッシュバスター：raw.githubusercontent.comのCDNキャッシュ(通常5分程度)や
-    // ブラウザキャッシュにより更新直後に古いJSONが返ることがあるため、
-    // URLにタイムスタンプを付与し、cache:'no-store'でHTTPキャッシュも完全に無効化する。
-    const res = await fetch(RELEASES_URL + '?t=' + Date.now(), { cache: 'no-store' });
-    if (!res.ok) return; // 失敗時は静的コンテンツをそのまま表示
+  const data = await fetchReleases();
+  if (!data) return;
+  Object.keys(APP_LABEL).forEach(function (key) {
+    const app = data.apps && data.apps[key];
+    if (!app) return;
+    if (app.download_url) setZip($('[data-app="' + key + '"]'), app.download_url);
+    if (app.folder_url) $('#apps-folder').href = app.folder_url;
+    setMeta(key, [
+      app.version && 'v' + app.version,
+      app.size_kb && '約' + Math.round(app.size_kb / 1024) + 'MB',
+      'Windows 用 ZIP',
+      app.updated && formatDateJp(app.updated) + '更新'
+    ]);
+    if (app.version) {
+      const p = $('[data-check="' + key + '"]');
+      p.textContent = 'アプリの画面の左上に「' + APP_LABEL[key].title + ' v' + app.version + '」と出ていれば最新版です。入れ直す必要はありません。';
+      p.hidden = false;
+    }
+    if (app.changelog) renderChangelog(key, app.changelog, app.version);
+  });
 
-    const data = await res.json();
-
-    // 翻訳アプリ
-    const tr = data.apps && data.apps.translator;
-    if (tr && tr.version) {
-      const el = document.getElementById('translator-version');
-      if (el) el.textContent = 'Ver ' + tr.version;
-    }
-    if (tr && tr.updated) {
-      const dEl = document.getElementById('translator-date');
-      if (dEl) dEl.textContent = formatDateJp(tr.updated);
-    }
-    if (tr && tr.changelog) {
-      updateChangelog('translator-changelog', tr.changelog, tr.version);
-    }
-    if (tr) {
-      if (tr.download_url) APP_URLS.translator.zip    = tr.download_url;
-      if (tr.folder_url)   APP_URLS.translator.folder = tr.folder_url;
-    }
-
-    // OurDAISYアプリ
-    const ds = data.apps && data.apps.daisy;
-    if (ds && ds.version) {
-      const el = document.getElementById('daisy-version');
-      if (el) el.textContent = 'Ver ' + ds.version;
-    }
-    if (ds && ds.updated) {
-      const dEl = document.getElementById('daisy-date');
-      if (dEl) dEl.textContent = formatDateJp(ds.updated);
-    }
-    if (ds && ds.changelog) {
-      updateChangelog('daisy-changelog', ds.changelog, ds.version);
-    }
-    if (ds) {
-      if (ds.download_url) APP_URLS.daisy.zip    = ds.download_url;
-      if (ds.folder_url)   APP_URLS.daisy.folder = ds.folder_url;
-    }
-
-    // マニュアル
-    const mn = data.manuals && data.manuals.prod;
-    if (mn && mn.version) {
-      const el = document.getElementById('manual-version');
-      if (el) el.textContent = 'EFAManual_PROD_v' + mn.version.replace(/\./g, '_') + '（最新版）';
-    }
-    // ZIPのDL URLを保持
-    if (mn) {
-      if (mn.set_download_url) MANUAL_URLS.set = mn.set_download_url;
-      if (mn.folder_url)       MANUAL_URLS.folder = mn.folder_url;
-    }
-
-    // 最終更新日（マニュアル自身のupdatedフィールドから取得。
-    // トップレベルのdata.updatedに依存すると「バージョンを上げたのに日付欄だけ書き忘れる」
-    // という別建ての手動作業が発生するため、version/filename等と同じmanuals.prodブロック内の
-    // 1フィールドに統一している）
-    if (mn && mn.updated) {
-      const els = document.querySelectorAll('.release-updated');
-      els.forEach(el => { el.textContent = '最終更新：' + formatDateJp(mn.updated); });
-    }
-
-  } catch (e) {
-    // 失敗時は静的コンテンツを維持・何もしない
-  }
+  const mn = data.manuals && data.manuals.prod;
+  if (!mn) return;
+  if (mn.set_download_url) setZip($('#manual-dl-link'), mn.set_download_url);
+  if (mn.folder_url) $('#manual-folder').href = mn.folder_url;
+  setMeta('manual', [mn.version && 'v' + mn.version, 'ZIP ファイル', mn.updated && formatDateJp(mn.updated) + '更新']);
+  const sg = mn.start_guide;
+  const id = sg && String(sg.download_url || '').match(/[?&]id=([\w-]+)/);
+  if (id) $('#guide-link').href = 'https://drive.google.com/file/d/' + id[1] + '/view';
+  const sv = sg && String(sg.filename || '').match(/_v(\d+)_(\d+)/);
+  if (sv) setMeta('guide', ['v' + sv[1] + '.' + sv[2], 'PDF', '新しいタブで開きます']);
 }
 
-// アプリ（Translator / DAISY）のZIPダウンロード
-function downloadApp(appKey, event) {
-  if (event && event.preventDefault) event.preventDefault();
-
-  const urls = APP_URLS[appKey];
-  if (!urls) return false;
-
-  // ZIPのDL URLが取得できていれば、そのまま単独DL
-  if (urls.zip) {
-    triggerDownload(urls.zip);
-    return false;
-  }
-  // フォールバック：フォルダを別タブで開く
-  window.open(urls.folder, '_blank', 'noopener,noreferrer');
-  return false;
+/* ダウンロードを押したあと、次にすることをその場に出す */
+function showStarted(key, html) {
+  const el = $('[data-started="' + key + '"]');
+  el.innerHTML = html;
+  el.hidden = false;
 }
-
-// マニュアル＋TTSレポート同梱ZIPのダウンロード
-function downloadManualSet(event) {
-  if (event && event.preventDefault) event.preventDefault();
-
-  // ZIPのDL URLが取得できていれば、そのまま単独DL
-  if (MANUAL_URLS.set) {
-    triggerDownload(MANUAL_URLS.set);
-    return false;
-  }
-  // フォールバック：フォルダを別タブで開く
-  window.open(MANUAL_URLS.folder, '_blank', 'noopener,noreferrer');
-  return false;
-}
+Object.keys(APP_LABEL).forEach(function (key) {
+  $('[data-app="' + key + '"]').addEventListener('click', function () {
+    if (!this.dataset.direct) return;
+    showStarted(key, '<b>ダウンロードを始めました。</b>終わったら、<a href="#after-download">このあとの手順</a>に進んでください。始まらないときは<a href="#trouble">こちら</a>。');
+  });
+});
+$('#manual-dl-link').addEventListener('click', function () {
+  if (!this.dataset.direct) return;
+  showStarted('manual', '<b>ダウンロードを始めました。</b>終わったら、ZIP を右クリックして「すべて展開」を選んでください。始まらないときは<a href="#trouble">こちら</a>。');
+});
 
 // drive.google.com/uc 等 → drive.usercontent 形式(&confirm=t付き)に正規化。
 // &confirm=t が無いとGoogleがウイルススキャン警告ページ(HTML文書)を返し、
@@ -1241,39 +644,19 @@ function toUcontentUrl(url) {
   return url;
 }
 
-// ダウンロード実行（同じタブで素のナビゲーション＝アドレスバー直打ちと同じ確実な方式）
-function triggerDownload(url) {
-  url = toUcontentUrl(url);
-  const a = document.createElement('a');
-  a.href = url;
-  a.setAttribute('download', '');
-  a.rel = 'noopener noreferrer';
-  a.style.display = 'none';
-  document.body.appendChild(a);
-  a.click();
-  setTimeout(function() {
-    if (a.parentNode) a.parentNode.removeChild(a);
-  }, 200);
-}
-
-// changelog更新（ふだんは最初の CHANGELOG_SHOW 件だけ表示し、「すべて見る」で全文を開く）
-const CHANGELOG_SHOW = 3;
-function updateChangelog(id, changelog, appVersion) {
-  const ul = document.getElementById(id);
-  if (!ul) return;
-  const items = sortChangelog([
-    ...(changelog.new_features || []),
-    ...(changelog.improvements || []),
-    ...(changelog.bug_fixes || [])
-  ], appVersion);
-  if (items.length === 0) return;
-  ul.innerHTML = items.map((item, i) =>
-    '<li' + (i >= CHANGELOG_SHOW ? ' class="cl-more"' : '') +
-    ' style="font-size:0.8rem; color:var(--text-light); line-height:1.6; padding-left:14px; position:relative;">' +
-    '<span style="position:absolute;left:0;color:var(--blue);font-size:0.7rem;">▸</span>' +
-    escHtml(item) + '</li>'
-  ).join('');
-  setupChangelogToggle(ul, items.length);
+/* ══ 変更点：今回の版を先に、前の版の分は中に折りたたむ ══ */
+function renderChangelog(key, changelog, version) {
+  const items = sortChangelog([].concat(
+    changelog.new_features || [], changelog.improvements || [], changelog.bug_fixes || []), version);
+  if (!items.length) return;
+  const li = function (o) { return '<li>' + escHtml(o.t) + '</li>'; };
+  const now = items.filter(function (o) { return o.cur; });
+  const old = items.filter(function (o) { return !o.cur; });
+  const box = $('[data-cl="' + key + '"]');
+  box.querySelector('.in').innerHTML =
+    (now.length ? '<ul>' + now.map(li).join('') + '</ul>' : '') +
+    (old.length ? '<details><summary>これまでの版の変更（' + old.length + '件）</summary><div class="in"><ul>' + old.map(li).join('') + '</ul></div></details>' : '');
+  box.hidden = false;
 }
 
 // 新しい版の変更を先に並べる（同じ版の中では元の順：新機能→改善→不具合の修正）。
@@ -1294,90 +677,40 @@ function sortChangelog(items, appVersion) {
       for (let k = 0; k < 3; k++) if (a.v[k] !== b.v[k]) return a.v[k] > b.v[k] ? -1 : 1;
       return a.i - b.i;
     })
-    .map(function (o) { return o.t; });
+    .map(function (o) { return { t: o.t, v: o.v, cur: same(o.v, untaggedVer) || same(o.v, cur) }; });
 }
 
-function setupChangelogToggle(ul, total) {
-  let btn = ul.nextElementSibling;
-  if (!btn || !btn.classList.contains('changelog-toggle')) {
-    btn = document.createElement('button');
-    btn.type = 'button';
-    btn.className = 'changelog-toggle';
-    btn.setAttribute('aria-controls', ul.id);
-    ul.parentNode.insertBefore(btn, ul.nextSibling);
-    btn.addEventListener('click', function () {
-      paintChangelogToggle(btn, ul.classList.toggle('open'));
-    });
-  }
-  btn.dataset.total = total;
-  ul.classList.remove('open');
-  btn.hidden = total <= CHANGELOG_SHOW;
-  paintChangelogToggle(btn, false);
-}
-function paintChangelogToggle(btn, open) {
-  btn.textContent = open ? '▲ 閉じる' : '▼ すべての変更点を見る（全' + btn.dataset.total + '件）';
-  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
-}
-
-// XSS対策
 function escHtml(str) {
-  return str.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+  return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
 }
 
 loadReleases();
 
-// ── OCR Tool: ベース原稿作成アプリ ──────────────────────────
-var OCR_APP_ZIP_ID = "1WKW-bsns3b4PkNIlzyIs_0sHL29MgKPD"; // EFAOurDaisyOCR_v1_0_1.zip（2026-08-17 修正：旧IDがリンク切れのため差し替え）
+/* ══ OCRアプリ（まれな作業） ══ */
+const OCR_APP_ZIP_ID = '1WKW-bsns3b4PkNIlzyIs_0sHL29MgKPD'; // EFAOurDaisyOCR_v1_0_1.zip
 var OCR_LANG_PACKS = [
-  { code:"lao", label:"\u30e9\u30aa\u30b9\u8a9e Lao", id:"1DClysWHkyYSIUrfhLR3bsP0KaHGfo-Cr" },
-  { code:"khm", label:"\u30af\u30e1\u30fc\u30eb\u8a9e Khmer", id:"1SD0V2fb59AHfZ_pkuNgGeztn92exHLaa" },
-  { code:"mya", label:"\u30df\u30e3\u30f3\u30de\u30fc\u8a9e Myanmar", id:"1BuCZHW0R4cHYRHTcbK8ZF9lQ41vtU3GI" },
-  { code:"nep", label:"\u30cd\u30d1\u30fc\u30eb\u8a9e Nepali", id:"1VruiWOGHgbI18rDBBPjH3jZwUTWhwZ82" },
-  { code:"tha", label:"\u30bf\u30a4\u8a9e Thai", id:"1i_cgUaJysMM-aWuTLGj4XRHIRq7CJQlH" },
-  { code:"vie", label:"\u30d9\u30c8\u30ca\u30e0\u8a9e Vietnamese", id:"1iYW_gAcZET4PhuosF6ViGwkg0qrflF5k" },
-  { code:"fil", label:"\u30bf\u30ac\u30ed\u30b0\u8a9e Tagalog", id:"1cNHk2PlSxnDXhcW2ec1HOnfZ6CrS8Whq" },
-  { code:"por", label:"\u30dd\u30eb\u30c8\u30ac\u30eb\u8a9e Portuguese", id:"1gceT0hSHKTPwxGT4YjIzJ0tNE9fjX6Xf" },
-  { code:"ind", label:"\u30a4\u30f3\u30c9\u30cd\u30b7\u30a2\u8a9e Indonesian", id:"1XtK8ke82Pt_AX8U0bCUAR1v5aJhEFbcl" },
-  { code:"eng", label:"\u82f1\u8a9e English", id:"1iyII-WyPQACgXx_IbDtJVoOYQ7kpaHn3" },
-  { code:"jpn", label:"\u65e5\u672c\u8a9e Japanese", id:"1cRkBsQcpjaf1l6c4eFb_7p2vUzAHTDPK" }
+  { code:"lao", label:"ラオス語 Lao", id:"1DClysWHkyYSIUrfhLR3bsP0KaHGfo-Cr" },
+  { code:"khm", label:"クメール語 Khmer", id:"1SD0V2fb59AHfZ_pkuNgGeztn92exHLaa" },
+  { code:"mya", label:"ミャンマー語 Myanmar", id:"1BuCZHW0R4cHYRHTcbK8ZF9lQ41vtU3GI" },
+  { code:"nep", label:"ネパール語 Nepali", id:"1VruiWOGHgbI18rDBBPjH3jZwUTWhwZ82" },
+  { code:"tha", label:"タイ語 Thai", id:"1i_cgUaJysMM-aWuTLGj4XRHIRq7CJQlH" },
+  { code:"vie", label:"ベトナム語 Vietnamese", id:"1iYW_gAcZET4PhuosF6ViGwkg0qrflF5k" },
+  { code:"fil", label:"タガログ語 Tagalog", id:"1cNHk2PlSxnDXhcW2ec1HOnfZ6CrS8Whq" },
+  { code:"por", label:"ポルトガル語 Portuguese", id:"1gceT0hSHKTPwxGT4YjIzJ0tNE9fjX6Xf" },
+  { code:"ind", label:"インドネシア語 Indonesian", id:"1XtK8ke82Pt_AX8U0bCUAR1v5aJhEFbcl" },
+  { code:"eng", label:"英語 English", id:"1iyII-WyPQACgXx_IbDtJVoOYQ7kpaHn3" },
+  { code:"jpn", label:"日本語 Japanese", id:"1cRkBsQcpjaf1l6c4eFb_7p2vUzAHTDPK" }
 ];
-function ocrDriveUrl(id){ return "https://drive.usercontent.google.com/download?id=" + id + "&export=download&confirm=t"; }
-(function(){
-  var btn = document.getElementById("ocr-dl-link");
-  if (btn){
-    if (OCR_APP_ZIP_ID && OCR_APP_ZIP_ID.indexOf("REPLACE") !== 0){
-      btn.href = ocrDriveUrl(OCR_APP_ZIP_ID);
-    } else {
-      btn.addEventListener("click", function(e){ e.preventDefault(); alert("\u30a2\u30d7\u30ea\u672c\u4f53\u306e\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u30ea\u30f3\u30af\u306f\u6e96\u5099\u4e2d\u3067\u3059\u3002"); });
-    }
-  }
-  var sel = document.getElementById("ocr-lang-select");
-  if (sel){
-    OCR_LANG_PACKS.forEach(function(p,i){
-      var o = document.createElement("option");
-      o.value = String(i);
-      o.textContent = p.label + (p.id ? "" : "\uff08\u6e96\u5099\u4e2d\uff09");
-      if (!p.id) o.disabled = true;
-      sel.appendChild(o);
-    });
-    var dl = document.getElementById("ocr-lang-dl");
-    var st = document.getElementById("ocr-lang-status");
-    sel.addEventListener("change", function(){
-      var v = this.value;
-      if (v===""){ dl.disabled=true; dl.style.opacity=".5"; dl.style.cursor="not-allowed"; st.textContent=""; return; }
-      var p = OCR_LANG_PACKS[parseInt(v,10)];
-      if (p && p.id){ dl.disabled=false; dl.style.opacity="1"; dl.style.cursor="pointer"; st.style.color="#2a9d5c"; st.textContent="\u2713 "+p.label+"\uff08"+p.code+".traineddata\uff09\u3092\u30c0\u30a6\u30f3\u30ed\u30fc\u30c9\u3067\u304d\u307e\u3059\u3002"; }
-      else { dl.disabled=true; dl.style.opacity=".5"; dl.style.cursor="not-allowed"; st.style.color="#E08A00"; st.textContent="\u3053\u306e\u8a00\u8a9e\u30d1\u30c3\u30af\u306f\u6e96\u5099\u4e2d\u3067\u3059\u3002"; }
-    });
-    dl.addEventListener("click", function(){
-      var v = sel.value; if (v==="") return;
-      var p = OCR_LANG_PACKS[parseInt(v,10)];
-      if (p && p.id){ window.location.href = ocrDriveUrl(p.id); }
-    });
-  }
+function ocrDriveUrl(id) { return 'https://drive.usercontent.google.com/download?id=' + id + '&export=download&confirm=t'; }
+(function () {
+  $('#ocr-dl-link').href = ocrDriveUrl(OCR_APP_ZIP_ID);
+  const sel = $('#ocr-lang-select'), btn = $('#ocr-lang-dl');
+  OCR_LANG_PACKS.forEach(function (p) { sel.add(new Option(p.label, p.id)); });
+  const sync = function () { btn.disabled = !sel.value; };
+  sel.addEventListener('change', sync);
+  btn.addEventListener('click', function () { if (sel.value) location.href = ocrDriveUrl(sel.value); });
+  sync();
 })();
-
 </script>
-
 </body>
 </html>
