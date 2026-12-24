@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24 14:46",
+  "updated": "2026-12-24 15:16",
   "apps": {
     "translator": {
       "name": "EFA Translator",
@@ -75,17 +75,17 @@
     },
     "daisy": {
       "name": "EFA OurDAISY Bilingual",
-      "filename": "EFAOurDaisyBilingual_v3_7_2.zip",
-      "version": "3.7.2",
-      "size_kb": 19749,
-      "updated": "2026-12-23",
-      "download_url": "https://drive.usercontent.google.com/download?id=1S0pQz2cMhVP_suYQR0xOION3q8luwdeA&export=download&confirm=t",
+      "filename": "EFAOurDaisyBilingual_v3_7_3.zip",
+      "version": "3.7.3",
+      "size_kb": 19753,
+      "updated": "2026-12-24",
+      "download_url": "https://drive.usercontent.google.com/download?id=1HmL5Gm9wDNr4LXYR0BOgECB3V5UvDBMn&export=download&confirm=t",
       "folder_url": "https://drive.google.com/drive/folders/1vF6Fk4H_6YUgppnV2RICaH2MALhxZiU3",
       "changelog": {
         "new_features": [
-          "書籍情報の「題名（日本語）」に、翻訳後の Word（標準日本語版）の題名に合わせることを書きました。予約確認メールの題名は仮のものなので、違っていてもかまいません。",
-          "手順1に、ダウンロードしたファイルを入れたフォルダごと選ぶことを書きました（「1つずつ追加」もこれまでどおり使えます）。",
-          "「絵の説明を AI で整える」のチェックを外すとき、どうなるかを伝えて確かめるようにしました。アプリを開くたびに、チェックは付いた状態に戻ります。",
+          "（v3.7.2）書籍情報の「題名（日本語）」に、翻訳後の Word（標準日本語版）の題名に合わせることを書きました。予約確認メールの題名は仮のものなので、違っていてもかまいません。",
+          "（v3.7.2）手順1に、ダウンロードしたファイルを入れたフォルダごと選ぶことを書きました（「1つずつ追加」もこれまでどおり使えます）。",
+          "（v3.7.2）「絵の説明を AI で整える」のチェックを外すとき、どうなるかを伝えて確かめるようにしました。アプリを開くたびに、チェックは付いた状態に戻ります。",
           "（v3.7.1）ウィンドウとタスクバーのアイコンを、OurDAISY の本のアイコン（DAISYアプリは青と音の波）にしました。翻訳アプリと並べて開いても見分けられます。",
           "（v3.7.1）はじめの画面の下に、エファジャパンのロゴ・コピーライトと、OurDAISY ライブラリへのリンクを表示しました。",
           "（v3.7.1）画面を作り直しました（操作の順番はこれまでと同じです）。①ダウンロードしたファイル（フォルダごと選ぶ）→ ②本の言語 → ③保存先 → ④作成する EPUB の4つの手順を上から順にそろえ、「次へ：書籍情報の確認」で書籍情報を確認してから「EPUB を作成する」ボタンで始めます。",
@@ -105,7 +105,11 @@
           "（v3.6.70）選んだ言語と原稿の言語がちがうとき、変換の前に確認画面を出すようにしました。"
         ],
         "bug_fixes": [
-          "ファイルの一覧の「絵の説明（前回の分）」が、何のことか分かりにくかったのを直しました。前に作ったときの説明があるときだけ「前に整えた絵の説明（使います）」と表示します。",
+          "クメール語の「ៗ」とラオス語の「ໆ」（前の言葉をくり返す記号）を、1回しか読まない不具合を直しました。くり返して読みます。",
+          "日本語の読み上げで、「市場」「町」「実」「種」「紙」「黄緑色」「敵同士」「一房」などを、文に合わない読みで読むことがあったのを直しました。",
+          "スペイン語の「/」や鳴き声の言葉、ヒンディー語・ネパール語の文の終わりの記号などで、読み上げが乱れることがあったのを直しました。",
+          "クメール語・ラオス語・タイ語・ミャンマー語などの本文で、原稿にない空白が言葉の途中に入って表示されることがあったのを直しました。",
+          "（v3.7.2）ファイルの一覧の「絵の説明（前回の分）」が、何のことか分かりにくかったのを直しました。前に作ったときの説明があるときだけ「前に整えた絵の説明（使います）」と表示します。",
           "（v3.7.1）Google ドライブなど、クラウドと同期しているフォルダを保存先に選べないようにしました。同期中にファイルが書きかわり、電子図書が壊れたり作業が止まったりするのを防ぎます。",
           "（v3.6.90）日本語の読み上げで、「ヤギ飼い」を「やぎがい」、「話しかけ」を「わなしかけ」、「おべんとう箱」の「箱」を「はこ」、「花ぞの」を「わなぞの」と読む不具合を直しました。",
           "（v3.6.90）「ハチさんは力いっぱい」「おんなのこはござの上に」の助詞の「は」を「は」と読む不具合と、「帰ったら君が」の「君」を「くん」と読む不具合を直しました（「たろう君」のような名前のあとはそのままです）。",
@@ -208,7 +212,7 @@
       "filename": "EFAManual_PROD_v3_28.docx",
       "version": "3.28",
       "set_filename": "EFAManual_PROD_Set_v3_28.zip",
-      "set_download_url": "https://drive.usercontent.google.com/download?id=1SlUEqYQhnSuOeoQNqzkb5HjnQuFeWbH7&export=download&confirm=t",
+      "set_download_url": "https://drive.usercontent.google.com/download?id=1H5MOuUpH_aCOEe5A1G4nX5Ub1-woC49o&export=download&confirm=t",
       "folder_url": "https://drive.google.com/drive/folders/1c6fu1-fAN9OY7-RLYvMuy-0fBE4XlTF4",
       "tts_report": {
         "filename": "TTS_ReportForm_v1_3.docx",
