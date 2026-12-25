@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25 00:35",
+  "updated": "2026-12-25 09:47",
   "apps": {
     "translator": {
       "name": "EFA Translator",
@@ -75,11 +75,11 @@
     },
     "daisy": {
       "name": "EFA OurDAISY Bilingual",
-      "filename": "EFAOurDaisyBilingual_v3_7_3.zip",
-      "version": "3.7.3",
-      "size_kb": 19753,
-      "updated": "2026-12-24",
-      "download_url": "https://drive.usercontent.google.com/download?id=1HmL5Gm9wDNr4LXYR0BOgECB3V5UvDBMn&export=download&confirm=t",
+      "filename": "EFAOurDaisyBilingual_v3_7_5.zip",
+      "version": "3.7.5",
+      "size_kb": 19756,
+      "updated": "2026-12-25",
+      "download_url": "https://drive.usercontent.google.com/download?id=1Ly19onyI9bJzyk7-fUAjH05EcXjZPQlO&export=download&confirm=t",
       "folder_url": "https://drive.google.com/drive/folders/1vF6Fk4H_6YUgppnV2RICaH2MALhxZiU3",
       "changelog": {
         "new_features": [
@@ -105,10 +105,14 @@
           "（v3.6.70）選んだ言語と原稿の言語がちがうとき、変換の前に確認画面を出すようにしました。"
         ],
         "bug_fixes": [
-          "クメール語の「ៗ」とラオス語の「ໆ」（前の言葉をくり返す記号）を、1回しか読まない不具合を直しました。くり返して読みます。",
-          "日本語の読み上げで、「市場」「町」「実」「種」「紙」「黄緑色」「敵同士」「一房」などを、文に合わない読みで読むことがあったのを直しました。",
-          "スペイン語の「/」や鳴き声の言葉、ヒンディー語・ネパール語の文の終わりの記号などで、読み上げが乱れることがあったのを直しました。",
-          "クメール語・ラオス語・タイ語・ミャンマー語などの本文で、原稿にない空白が言葉の途中に入って表示されることがあったのを直しました。",
+          "クメール語・ラオス語のくり返し記号（ៗ・ໆ）で、「ថ្ងៃៗ」「ផ្ទួនៗ」などを1回しか読まないことがあったのを直しました。",
+          "日本語の読み上げで、「遠く はなれた」「木の はし」のような語の頭の「は」を「わ」と読むことがあったのを直しました。",
+          "（v3.7.4）日本語の読み上げで、やさしい日本語版の「上で 説明」「（名前）の 月に」などを、文に合わない読みで読むことがあったのを直しました。",
+          "（v3.7.4）日本語の読み上げで、「お兄ちゃん」「お母さま」「少し上の枝」「節に分かれ」などを、文に合わない読みで読むことがあったのを直しました。",
+          "（v3.7.3）クメール語の「ៗ」とラオス語の「ໆ」（前の言葉をくり返す記号）を、1回しか読まない不具合を直しました。くり返して読みます。",
+          "（v3.7.3）日本語の読み上げで、「市場」「町」「実」「種」「紙」「黄緑色」「敵同士」「一房」などを、文に合わない読みで読むことがあったのを直しました。",
+          "（v3.7.3）スペイン語の「/」や鳴き声の言葉、ヒンディー語・ネパール語の文の終わりの記号などで、読み上げが乱れることがあったのを直しました。",
+          "（v3.7.3）クメール語・ラオス語・タイ語・ミャンマー語などの本文で、原稿にない空白が言葉の途中に入って表示されることがあったのを直しました。",
           "（v3.7.2）ファイルの一覧の「絵の説明（前回の分）」が、何のことか分かりにくかったのを直しました。前に作ったときの説明があるときだけ「前に整えた絵の説明（使います）」と表示します。",
           "（v3.7.1）Google ドライブなど、クラウドと同期しているフォルダを保存先に選べないようにしました。同期中にファイルが書きかわり、電子図書が壊れたり作業が止まったりするのを防ぎます。",
           "（v3.6.90）日本語の読み上げで、「ヤギ飼い」を「やぎがい」、「話しかけ」を「わなしかけ」、「おべんとう箱」の「箱」を「はこ」、「花ぞの」を「わなぞの」と読む不具合を直しました。",
@@ -212,7 +216,7 @@
       "filename": "EFAManual_PROD_v3_28.docx",
       "version": "3.28",
       "set_filename": "EFAManual_PROD_Set_v3_28.zip",
-      "set_download_url": "https://drive.usercontent.google.com/download?id=1XaLFu8uG9nQm-NJ1ILq08rJTVrgmdcm0&export=download&confirm=t",
+      "set_download_url": "https://drive.usercontent.google.com/download?id=1uJ-_MbfoFtpupnGy4lhOrbNFgD42jiwL&export=download&confirm=t",
       "folder_url": "https://drive.google.com/drive/folders/1c6fu1-fAN9OY7-RLYvMuy-0fBE4XlTF4",
       "tts_report": {
         "filename": "TTS_ReportForm_v1_3.docx",
