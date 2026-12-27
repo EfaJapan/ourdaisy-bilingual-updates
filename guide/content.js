@@ -26,6 +26,15 @@ const setupApp = (id, exe) => `<ol>
   <p>右上に「✓ 担当者ID」と出れば、準備は終わりです。</p>
   <p class="more">${q('app-open', 'アプリが開かないとき')}</p>`;
 
+/* 作業ごとの絵（自作の SVG）と、進んだときの声かけ */
+const ART = {
+  translate: `<svg viewBox="0 0 120 96" aria-hidden="true"><path d="M8 30q0-8 8-8h34q10 0 10 9v49q0-7-10-7H8z" fill="#fff"/><path d="M112 30q0-8-8-8H70q-10 0-10 9v49q0-7 10-7h42z" fill="#FFF7E6"/><path d="M8 73h42q10 0 10 7 0-7 10-7h42v7H70q-10 0-10 7 0-7-10-7H8z" fill="#E08A00"/><path d="M60 31v49" stroke="#F1D9AE" stroke-width="2"/><path d="M18 36h30M18 46h30M18 56h20" stroke="#F6B64A" stroke-width="4" stroke-linecap="round"/><text x="87" y="60" text-anchor="middle" font-size="32" font-weight="700" fill="#004070" font-family="'Zen Maru Gothic',sans-serif">あ</text><path d="M46 12q14-11 28 0" fill="none" stroke="#004070" stroke-width="3.5" stroke-linecap="round"/><path d="M75 4l1 10-10-1z" fill="#004070"/></svg>`,
+  proof: `<svg viewBox="0 0 120 96" aria-hidden="true"><rect x="20" y="8" width="62" height="80" rx="8" fill="#CFE9DA"/><rect x="14" y="4" width="62" height="80" rx="8" fill="#fff"/><path d="M26 22h38M26 34h38M26 46h24M26 58h34" stroke="#BFD9CB" stroke-width="4.5" stroke-linecap="round"/><path d="M26 46h24" stroke="#F39800" stroke-width="4.5" stroke-linecap="round"/><g transform="rotate(38 84 52)"><rect x="77" y="12" width="15" height="56" fill="#1E7F49"/><rect x="77" y="12" width="6" height="56" fill="#3AA268"/><path d="M77 68h15l-7.500 16z" fill="#FBE0B8"/><path d="M82 78.500h5l-2.500 5.500z" fill="#1A2E45"/><rect x="77" y="4" width="15" height="10" rx="4" fill="#F7A9A0"/></g></svg>`,
+  daisy: `<svg viewBox="0 0 120 96" aria-hidden="true"><path d="M6 34q0-7 7-7h29q10 0 10 9v46q0-7-10-7H6z" fill="#fff"/><path d="M98 34q0-7-7-7H62q-10 0-10 9v46q0-7 10-7h36z" fill="#F4FAFF"/><path d="M6 75h36q10 0 10 7 0-7 10-7h36v7H62q-10 0-10 7 0-7-10-7H6z" fill="#0065A4"/><path d="M16 42h26M16 52h26M16 62h16" stroke="#A9CDE6" stroke-width="4" stroke-linecap="round"/><g transform="translate(75 53)" fill="#F39800"><g><ellipse cy="-9" rx="4" ry="6.500"/><ellipse cy="9" rx="4" ry="6.500"/><ellipse cx="9" rx="6.500" ry="4"/><ellipse cx="-9" rx="6.500" ry="4"/></g><circle r="5" fill="#FFC83D"/></g><path d="M92 18q8-8 0-15M101 23q13-13 0-25" transform="translate(-1 6)" fill="none" stroke="#0065A4" stroke-width="4" stroke-linecap="round"/></svg>`,
+  voice: `<svg viewBox="0 0 120 96" aria-hidden="true"><path d="M24 58V48a36 36 0 0 1 72 0v10" fill="none" stroke="#C4472B" stroke-width="7" stroke-linecap="round"/><rect x="14" y="48" width="20" height="34" rx="10" fill="#E8694C"/><rect x="86" y="48" width="20" height="34" rx="10" fill="#E8694C"/><rect x="27" y="50" width="8" height="30" rx="4" fill="#C4472B"/><rect x="85" y="50" width="8" height="30" rx="4" fill="#C4472B"/><circle cx="60" cy="58" r="21" fill="#fff"/><path d="M50 55q2.500-4 5 0M65 55q2.500-4 5 0" fill="none" stroke="#1A2E45" stroke-width="2.800" stroke-linecap="round"/><path d="M53 64q7 7 14 0" fill="none" stroke="#1A2E45" stroke-width="2.800" stroke-linecap="round"/><circle cx="48" cy="62" r="3" fill="#F9C2B5"/><circle cx="72" cy="62" r="3" fill="#F9C2B5"/></svg>`
+};
+const cheer = (n, all) => n === 0 ? '順番に、ゆっくりどうぞ' : all - n === 1 ? 'あと1つです' : n * 2 >= all ? `半分をこえました。あと${all - n}つです` : `いい調子です。あと${all - n}つです`;
+
 const WORKS = {
   translate: {
     name: '翻訳アプリの実行', short: '翻訳アプリ',
@@ -54,7 +63,7 @@ const WORKS = {
     ]
   },
   proof: {
-    name: 'やさしい日本語の確認', short: 'やさしい日本語',
+    name: 'やさしい日本語の確認', short: '日本語の確認',
     card: 'Word を2つ読んで、子どもに伝わる日本語に整えます',
     lead: 'Word を2つ読んで、子どもに伝わる日本語に整えます。',
     facts: [['使うもの', 'Word だけ'], ['時間', '30分前後。はじめは長め'], ['戻すもの', '直した Word 2つ']],

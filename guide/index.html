@@ -6,16 +6,16 @@
 <title>作業ガイド｜OurDAISY ボランティア</title>
 <meta name="description" content="OurDAISY ボランティアのための作業ガイドです。翻訳アプリ、やさしい日本語の確認、DAISYアプリ、音声の確認の手順と、迷ったときの答えを、作業しながら見られます。">
 <meta name="claude:search" content="OurDAISY のボランティア向け作業ガイド。4つの作業から1つを選び、手順に印を付けながら進める。右側の「迷ったとき」で言葉から答えを探し、「文のチェック」でふりがなの要る漢字を確かめられる。">
-<link rel="icon" href="../img/icon_daisy.png">
+<link rel="icon" href="img/icon_daisy.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="guide.css">
 </head>
 <body>
 <header class="bar">
   <div class="in">
-    <a class="brand" href="#top">OurDAISY <b>作業ガイド</b></a>
+    <a class="brand" href="#top"><img src="img/icon_daisy.png" alt="" width="34" height="34"><span>OurDAISY <b>作業ガイド</b></span></a>
     <nav id="tabs" aria-label="作業を選ぶ"></nav>
     <button id="big" class="tool" type="button" aria-pressed="false">文字を大きく</button>
   </div>
@@ -23,29 +23,36 @@
 
 <main id="top">
   <section id="home">
-    <h1>どの作業をしますか</h1>
-    <p>予約した作業を選んでください。次からは、同じ作業がすぐに開きます。</p>
+    <div class="hello">
+      <img src="img/hero.webp" alt="本やタブレットを楽しむ子どもたちの絵" width="1000" height="460">
+      <div><h1>こんにちは。<br>今日は、どの作業をしますか？</h1>
+      <p>あなたの作業が、子どもたちの手に届く1冊になります。予約した作業を選んでください。</p></div>
+    </div>
     <div id="cards"></div>
     <p class="sub">作業の名前は、予約確認メールか、<a id="form-link" target="_blank" rel="noopener">ボランティアフォーム</a>の「いま担当中」に出ています。</p>
   </section>
 
   <div id="work" hidden>
     <article>
-      <h1 id="name" tabindex="-1"></h1>
-      <p id="lead"></p>
-      <dl id="facts"></dl>
+      <div class="top">
+        <div id="art"></div>
+        <div><h1 id="name" tabindex="-1"></h1>
+        <p id="lead"></p></div>
+        <dl id="facts"></dl>
+      </div>
       <div class="ctrl">
         <div class="mode" role="group" aria-label="手順の見せ方">
           <button id="m1" type="button">はじめての方</button><button id="m2" type="button">2回目からの方</button>
         </div>
         <button id="popup" class="tool" type="button" hidden>作業の横に小さく開く</button>
       </div>
+      <div id="prog"><svg id="flower" viewBox="0 0 48 48" aria-hidden="true"></svg><p id="cheer" aria-live="polite"></p></div>
       <p id="resume" hidden><span></span> <button class="link" type="button" data-reset>印を消して、はじめから</button></p>
       <ol id="steps"></ol>
-      <div id="fin" role="status" hidden><p><b>おつかれさまでした。</b>次の本を始めるときは、印を消してください。</p>
+      <div id="fin" role="status" hidden><img src="img/hero.webp" alt="" width="1000" height="460" loading="lazy">
+        <h2>おつかれさまでした</h2><p>ありがとうございます。この本が、また一歩、子どもたちに近づきました。図書館に並んだら、メールでお知らせします。</p>
         <button class="btn" type="button" data-reset>印を消して、次の本を始める</button></div>
       <div id="after"></div>
-      <p class="sub" id="manual"></p>
     </article>
 
     <aside id="help" aria-label="迷ったとき">
@@ -67,7 +74,15 @@
       </div>
     </aside>
   </div>
+
+  <section id="manual">
+    <img src="img/cover_manual.webp" alt="" width="240" height="339" loading="lazy">
+    <div><h2>もっとくわしく知りたいとき</h2>
+    <p>制作マニュアルに、すべての作業の説明がのっています。ふだんの作業は、このガイドだけで進められます。</p>
+    <p><a class="btn soft" id="manual-link" target="_blank" rel="noopener">制作マニュアルを見る</a></p></div>
+  </section>
 </main>
+<footer><img src="img/efa_logo.png" alt="エファジャパン" width="52"><p>いつもありがとうございます。<br>© 2026 認定NPO法人 エファジャパン（EFA Japan）</p></footer>
 <button id="open-help" type="button" hidden>迷ったとき</button>
 <dialog id="zoom"><button type="button" aria-label="写真をとじる"><img alt=""></button></dialog>
 <noscript><p style="padding:20px">この画面を見るには、ブラウザの JavaScript を有効にしてください。</p></noscript>
