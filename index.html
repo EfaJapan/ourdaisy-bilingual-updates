@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>アプリとマニュアルのダウンロード｜OurDAISY ボランティア</title>
-<meta name="description" content="OurDAISY ボランティアのための、アプリと制作マニュアルのダウンロードページです。タイプA・B・C ごとに、必要なものと手順をまとめています。">
+<meta name="description" content="OurDAISY ボランティアのための、アプリと作業ガイドのページです。タイプA・B・C ごとに、必要なものと手順をまとめています。">
 <link rel="icon" href="img/icon_daisy.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -117,6 +117,8 @@
   .docs { border:3px solid var(--blue-d); border-radius:16px; background:var(--blue-l); overflow:hidden; }
   .docs-h { background:var(--blue-d); color:#fff; padding:18px 22px 20px; }
   .docs-h h2 { margin:8px 0 4px; }
+  .btn.guide { display:inline-block; width:auto; margin-top:14px; background:#F39800; color:#1A2E45; }
+  .btn.guide:hover { background:#FFB02E; }
   .all { display:inline-block; background:#FFD98A; color:#3B2A00; font-weight:700; font-size:.86rem; line-height:1.5; border-radius:999px; padding:3px 14px; }
   .doc { display:grid; grid-template-columns:84px 1fr 290px; gap:6px 20px; align-items:center; background:#fff; border-radius:12px; padding:18px; margin:14px; }
   .doc > img { border:1px solid var(--line); box-shadow:0 2px 6px rgba(0,40,70,.18); }
@@ -124,7 +126,7 @@
   .doc .started { grid-column:1/-1; margin-top:8px; }
   .docs-link { display:flex; gap:12px; align-items:center; background:var(--blue-d); color:#fff; border-radius:12px; padding:14px 18px; text-decoration:none; font-weight:700; line-height:1.6; }
   .docs-link:hover { background:#00305A; }
-  .docs-link::after { content:'↓'; margin-left:auto; font-size:1.2rem; }
+  .docs-link::after { content:'→'; margin-left:auto; font-size:1.2rem; }
 
   /* ── OCRアプリ：まれな作業。埋もれないよう、破線の枠と色で分ける ── */
   .ocr { border:2px dashed #C77700; background:#FFF6DF; }
@@ -237,13 +239,13 @@
     <div class="in">
       <p>予約確認メールや、フォームの「マイ作業」に出ている作業の名前を選んでください。</p>
       <table class="find">
-        <thead><tr><th>予約した作業</th><th>使うもの</th><th>マニュアルで読む章</th></tr></thead>
+        <thead><tr><th>予約した作業</th><th>使うもの</th><th>手順</th></tr></thead>
         <tbody>
-          <tr><td><a href="#translator">翻訳アプリの実行</a></td><td data-l="使うもの">翻訳アプリ</td><td data-l="読む章">Ch.2・3・5</td></tr>
-          <tr><td><a href="#daisy">DAISY図書アプリの実行</a></td><td data-l="使うもの">DAISYアプリ</td><td data-l="読む章">Ch.2・3・7</td></tr>
-          <tr><td><a href="#b">やさしい日本語の確認</a></td><td data-l="使うもの">Word だけ</td><td data-l="読む章">Ch.3・6</td></tr>
-          <tr><td><a href="#c">音声の確認</a></td><td data-l="使うもの">専用リンク（ブラウザ）だけ</td><td data-l="読む章">Ch.3・8</td></tr>
-          <tr><td><a href="#ocr-section">Word原稿の作成</a>（まれな作業）</td><td data-l="使うもの">OCRアプリとスキャナー</td><td data-l="読む章">Ch.2・3・4、付録F</td></tr>
+          <tr><td><a href="#translator">翻訳アプリの実行</a></td><td data-l="使うもの">翻訳アプリ</td><td data-l="手順"><a href="guide/#translate">作業ガイド</a></td></tr>
+          <tr><td><a href="#daisy">DAISY図書アプリの実行</a></td><td data-l="使うもの">DAISYアプリ</td><td data-l="手順"><a href="guide/#daisy">作業ガイド</a></td></tr>
+          <tr><td><a href="#b">やさしい日本語の確認</a></td><td data-l="使うもの">Word だけ</td><td data-l="手順"><a href="guide/#proof">作業ガイド</a></td></tr>
+          <tr><td><a href="#c">音声の確認</a></td><td data-l="使うもの">専用リンク（ブラウザ）だけ</td><td data-l="手順"><a href="guide/#voice">作業ガイド</a></td></tr>
+          <tr><td><a href="#ocr-section">Word原稿の作成</a>（まれな作業）</td><td data-l="使うもの">OCRアプリとスキャナー</td><td data-l="手順">制作マニュアル Ch.2・3・4、付録F</td></tr>
         </tbody>
       </table>
       <p class="sub">まだ登録していない方は、先に<a href="https://efajapan.github.io/ourdaisy-studio/volunteer-form.html" target="_blank" rel="noopener">ボランティアフォーム</a>から登録してください。はじめての方には、アプリの準備が要らないタイプB をおすすめしています。</p>
@@ -312,7 +314,7 @@
     </div>
   </details>
 
-  <a class="docs-link" href="#manual-section">アプリのほかに、ガイドとマニュアルも必要です</a>
+  <a class="docs-link" href="guide/">作業の手順と、迷ったときの答えは「作業ガイド」にあります</a>
 
   <div class="box" id="after-download">
     <h3>ダウンロードしたあとの手順（2つのアプリに共通）</h3>
@@ -375,7 +377,7 @@
     <details><summary>題名（日本語）が、予約確認メールの題名とちがう</summary><div class="in"><p>メールの題名は、自動で訳した仮のものです。<b>翻訳後の Word（標準日本語版）の題名に合わせてください。</b>アプリには Word の題名が自動で入るので、Word と同じなら直す必要はありません。</p></div></details>
     <details><summary>「前に整えた絵の説明」「絵の説明（前回の分）」とは</summary><div class="in"><p>同じ本を前に作ったときに、アプリが整えた絵の説明のことです。あれば自動で使います。はじめて作る本にはないので、なくても問題ありません。</p></div></details>
     <details><summary>「絵の説明を AI で整える」のチェックを外すと、どうなる</summary><div class="in"><p>ふだんは、チェックを付けたままにしてください。外すと、Word の絵の説明をそのまま使い、日本語の版に日本語の絵の説明が付きません。外したときは、次の本を作る前に、チェックが付いているか確かめてください。</p></div></details>
-    <p class="sub">読むところ：<a href="#manual-section">スタートガイド P7</a>、制作マニュアル Ch.2・Ch.3 と、翻訳は Ch.5、DAISY は Ch.7。</p>
+    <p class="sub">手順：<a href="guide/#translate">翻訳アプリの作業ガイド</a>　／　<a href="guide/#daisy">DAISYアプリの作業ガイド</a></p>
   </div>
 
   <p class="sub">タイプA の方は、<a href="#b">やさしい日本語の確認</a>と<a href="#c">音声の確認</a>も担当できます。どちらもアプリは要りません。</p>
@@ -385,14 +387,14 @@
 <section class="panel b" id="b" role="tabpanel" aria-labelledby="tab-b">
   <div class="p-head"><span class="badge" aria-hidden="true">B</span><h2>タイプB：やさしい日本語の確認</h2></div>
   <div class="answer"><strong>アプリのダウンロードは要りません。</strong>Word が使える Windows パソコンで作業します。</div>
-  <a class="docs-link" href="#manual-section">ガイドとマニュアルをご用意ください</a>
+  <a class="docs-link" href="guide/#proof">作業ガイドを開く（手順と、迷ったときの答え）</a>
 
 
   <div class="box">
     <h3>作業の流れ</h3>
     <ol class="steps">
       <li><b class="h">はじめに1回だけ：Word の自動修正をオフにする</b>
-        <p>「ファイル」→「オプション」→「文章校正」→「オートコレクトのオプション」で、「入力中に自動修正する」のチェックを外します。続けて「オートフォーマット」タブの「日本語と英語の間の不要なスペースを削除する」も外します。</p></li>
+        <p>「ファイル」→「オプション」→「文章校正」→「オートコレクトのオプション」で、「入力中に自動修正する」のチェックを外します。続けて「オートフォーマット」タブの「日本語と英数字の間の不要なスペースを削除する」も外します。</p></li>
       <li><b class="h">予約確認メールの作業フォルダから、Word を2つダウンロードする</b>
         <p>名前の終わりが「_日本語（やさしい）」と「_日本語（標準）」のファイルです。母語だけのファイルは使いません。</p></li>
       <li><b class="h">読んで直し、上書き保存する</b>
@@ -409,7 +411,6 @@
       <li><b>助詞の「は」「へ」「を」</b>：「わ」「え」「お」に書きかえません。</li>
       <li><b>ふりがなの形</b>：「学校（がっこう）」のまま残します。1文字ずつに分けません。</li>
     </ul>
-    <p class="sub">読むところ：<a href="#manual-section">スタートガイド P5</a>、制作マニュアル Ch.3・Ch.6。</p>
   </div>
 </section>
 
@@ -417,7 +418,7 @@
 <section class="panel c" id="c" role="tabpanel" aria-labelledby="tab-c">
   <div class="p-head"><span class="badge" aria-hidden="true">C</span><h2>タイプC：音声の確認</h2></div>
   <div class="answer"><strong>アプリのダウンロードは要りません。</strong>予約確認メールの「専用リンク」を開いて聞きます。パソコンでもスマホでもできます。2026年12月から、リーダーアプリなしで聞けるようになりました。</div>
-  <a class="docs-link" href="#manual-section">ガイドとマニュアルをご用意ください</a>
+  <a class="docs-link" href="guide/#voice">作業ガイドを開く（手順と、迷ったときの答え）</a>
 
 
   <div class="box">
@@ -433,7 +434,6 @@
         <p>その場で送った内容は、書き直さなくて大丈夫です。</p></li>
     </ol>
     <a class="btn auto" href="https://efajapan.github.io/ourdaisy-studio/volunteer-form.html" target="_blank" rel="noopener">ボランティアフォームを開く</a>
-    <p class="sub">読むところ：<a href="#manual-section">スタートガイド P6</a>、制作マニュアル Ch.3・Ch.8。</p>
   </div>
 
   <div class="box">
@@ -465,13 +465,14 @@
   <div class="docs">
     <div class="docs-h">
       <span class="all">タイプA・B・C 全員</span>
-      <h2>ガイドとマニュアルも、必ずご用意ください</h2>
-      <p>作業の手順は、この2つに書いてあります。読むのは自分のタイプのところだけで大丈夫です。</p>
+      <h2>作業のときは「作業ガイド」を開いてください</h2>
+      <p>作業ごとの手順と、迷ったときの答えを、ダウンロードせずに見られます。はじめての方も2回目からの方も、これだけで進められます。</p>
+      <a class="btn guide" href="guide/">作業ガイドを開く</a>
     </div>
     <article class="doc">
       <img src="img/cover_guide.webp" alt="スタートガイドの表紙" width="240" height="339" loading="lazy">
       <div>
-        <p class="task">1. はじめに読む</p>
+        <p class="task">はじめて参加する方へ</p>
         <h3>スタートガイド</h3>
         <p>全8ページ、10分ほどで読めます。スマホでも開けます。</p>
       </div>
@@ -480,9 +481,9 @@
     <article class="doc">
       <img src="img/cover_manual.webp" alt="制作マニュアルの表紙" width="240" height="339" loading="lazy">
       <div>
-        <p class="task">2. 作業のときに見る</p>
+        <p class="task">くわしく知りたいとき</p>
         <h3>制作マニュアル</h3>
-        <p>作業ごとの手順と、困ったときの対処をまとめた Word ファイルです。</p>
+        <p>すべての作業の説明をまとめた Word ファイルです。ふだんは作業ガイドだけで足ります（「Word原稿の作成」の方は、こちらをお使いください）。</p>
         <p class="sub">ZIP を右クリックして「すべて展開」してから開きます。スタートガイドと、音声確認のレポート用紙（使わなくてもかまいません）も入っています。</p>
       </div>
       <a class="btn" id="manual-dl-link" href="https://drive.google.com/drive/folders/1c6fu1-fAN9OY7-RLYvMuy-0fBE4XlTF4" target="_blank" rel="noopener">マニュアルをダウンロード<small data-meta="manual">ZIP</small></a>
