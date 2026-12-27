@@ -13,8 +13,9 @@ let work = '', mode = 1, done = new Set(), cat = '', showAll = false;
 
 /* ── 作業を選ぶ ── */
 $('form-link').href = FORM;
+$('manual-link').href = PAGE + '#manual-section';
 $('tabs').innerHTML = Object.entries(WORKS).map(([k, w]) => `<a href="#${k}">${w.short}</a>`).join('');
-$('cards').innerHTML = Object.entries(WORKS).map(([k, w]) => `<a href="#${k}"><b>${w.name}</b>${w.card}<small>${w.facts[0][1]}　${w.facts[1][1]}</small></a>`).join('');
+$('cards').innerHTML = Object.entries(WORKS).map(([k, w]) => `<a class="w-${k}" href="#${k}">${ART[k]}<span><b>${w.name}</b>${w.card}<small>${w.facts[0][1]}<br>${w.facts[1][1]}</small></span></a>`).join('');
 
 function openWork(k) {
   work = k;
@@ -26,15 +27,16 @@ function openWork(k) {
   $('home').hidden = true; $('work').hidden = false; $('open-help').hidden = false;
   [...$('tabs').children].forEach(a => a.hash === '#' + k ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));
   document.title = w.name + '｜OurDAISY 作業ガイド';
+  $('work').className = 'w-' + k;
+  $('art').innerHTML = ART[k];
   $('name').textContent = w.name;
   $('lead').textContent = w.lead;
   $('facts').innerHTML = w.facts.map(f => `<div><dt>${f[0]}</dt><dd>${f[1]}</dd></div>`).join('');
   $('steps').innerHTML = w.steps.map((s, i) => `<li class="st" id="${k}-${i + 1}"><div class="st-h">
     <button class="no" type="button" data-i="${i}"></button>
     <button class="st-t" type="button" aria-expanded="false" aria-controls="bd-${i}"><span><b>${s.t}</b><small>${s.s}</small></span></button></div>
-    <div class="bd" id="bd-${i}" hidden>${s.b}<p class="next"><button class="btn" type="button" data-next="${i}">${i + 1 < w.steps.length ? 'できた。次へ' : 'できた。これで終わり'}</button></p></div></li>`).join('');
+    <div class="bd" id="bd-${i}" hidden>${s.b}<p class="next"><button class="btn" type="button" data-next="${i}">${i + 1 < w.steps.length ? 'できました。次へ' : 'できました。これで終わり'}</button></p></div></li>`).join('');
   $('after').innerHTML = w.after || '';
-  $('manual').innerHTML = `もっとくわしく知りたいときは、${ext(PAGE + '#manual-section', '制作マニュアル')}があります。ふだんは、このガイドだけで進められます。`;
   $('q').placeholder = HINT[k];
   $('t-ck').hidden = k !== 'proof';
   panel('qa');
@@ -69,9 +71,16 @@ function marks() {
     b.setAttribute('aria-pressed', ok);
     b.setAttribute('aria-label', `手順${i + 1}を${ok ? '「まだ」に戻す' : '「できた」にする'}`);
   });
+  const need = steps().map((_, i) => i).filter(i => !(mode === 2 && WORKS[work].steps[i].once)), n = need.filter(i => done.has(i)).length;
+  flower(Math.floor(8 * n / need.length));
+  $('cheer').textContent = cheer(n, need.length);
+  $('prog').hidden = now === -1;
   $('fin').hidden = now !== -1;
   if (now === -1) $('resume').hidden = true;
   mem.set('done_' + work, JSON.stringify([...done]));
+}
+function flower(on) {   // アプリの進み具合と同じ、デイジーの花。進むと花びらに色が付く
+  $('flower').innerHTML = Array.from({ length: 8 }, (_, i) => `<ellipse cx="24" cy="11" rx="5.2" ry="9" transform="rotate(${i * 45} 24 24)" class="${i < on ? 'on' : ''}"/>`).join('') + '<circle cx="24" cy="24" r="7.5"/>';
 }
 function layout() {   // はじめて＝いまの手順だけ開く／2回目から＝見出しだけを並べる
   $('m1').setAttribute('aria-pressed', mode === 1);
