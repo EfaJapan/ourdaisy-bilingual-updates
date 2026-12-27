@@ -201,8 +201,8 @@ if (!narrow.matches && window.self === window.top && !window.opener) {
 }
 
 /* ── 番地：#proof（作業）、#proof-3（手順）、#furigana（答え）、#check（文のチェック） ── */
-function route() {
-  const h = decodeURIComponent(location.hash.slice(1)), [k, n] = h.split('-');
+function route(to) {
+  const h = typeof to === 'string' ? to : decodeURIComponent(location.hash.slice(1)), [k, n] = h.split('-');
   if (WORKS[h]) { openWork(h); scrollTo(0, 0); return; }
   if (WORKS[k] && +n && WORKS[k].steps[n - 1]) { openWork(k); steps().forEach((s, i) => setOpen(i, i === n - 1)); steps()[n - 1].scrollIntoView(); return; }
   if (h === 'check') { if (work !== 'proof') openWork('proof'); showHelp(); panel('ck'); return; }
@@ -219,7 +219,11 @@ function route() {
   if (!h && WORKS[mem.get('work')]) { openWork(mem.get('work')); return; }
   openHome();
 }
-addEventListener('hashchange', route);
+addEventListener('hashchange', () => route());
+if (window.self !== window.top) document.addEventListener('click', e => {   // 別の画面の中に表示されていて、番地が使えないとき
+  const a = e.target.closest('a[href^="#"]');
+  if (a) { e.preventDefault(); route(a.getAttribute('href').slice(1)); }
+});
 addEventListener('beforeprint', () => { if (work) document.querySelectorAll('.bd').forEach(b => b.hidden = false); });
 addEventListener('afterprint', () => { if (work) layout(); });
 route();
