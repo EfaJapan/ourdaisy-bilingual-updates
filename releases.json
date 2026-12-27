@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28 00:35",
+  "updated": "2026-12-28 05:10",
   "apps": {
     "translator": {
       "name": "EFA Translator",
@@ -216,15 +216,15 @@
       "filename": "EFAManual_PROD_v3_28.docx",
       "version": "3.28",
       "set_filename": "EFAManual_PROD_Set_v3_28.zip",
-      "set_download_url": "https://drive.usercontent.google.com/download?id=1gPhiveTKY7ZaX0rxK7_z2kaHCr1IqSO_&export=download&confirm=t",
+      "set_download_url": "https://drive.usercontent.google.com/download?id=1s15oVu-krLpw-P_MbBVTWh48NdSZz1Mh&export=download&confirm=t",
       "folder_url": "https://drive.google.com/drive/folders/1c6fu1-fAN9OY7-RLYvMuy-0fBE4XlTF4",
       "tts_report": {
         "filename": "TTS_ReportForm_v1_3.docx",
         "download_url": "https://drive.usercontent.google.com/download?id=1cYnIymNQmiDE5fB9uxYD6Gs3E4zYkoGd&export=download&confirm=t"
       },
       "start_guide": {
-        "filename": "EFAGuide_StartUp_v1_5.pdf",
-        "download_url": "https://drive.usercontent.google.com/download?id=1WZ3QU-aRa8XnT9y4e7DSLvlmPdcYutNe&export=download&confirm=t"
+        "filename": "EFAGuide_StartUp_v1_6.pdf",
+        "download_url": "https://drive.usercontent.google.com/download?id=1YlZ2JqIpObIKO0gQyA-Iy6RLWpwaIZAW&export=download&confirm=t"
       }
     }
   }
