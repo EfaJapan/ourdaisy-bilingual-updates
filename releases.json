@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29 00:35",
+  "updated": "2026-12-29 13:42",
   "apps": {
     "translator": {
       "name": "EFA Translator",
@@ -75,14 +75,16 @@
     },
     "daisy": {
       "name": "EFA OurDAISY Bilingual",
-      "filename": "EFAOurDaisyBilingual_v3_7_5.zip",
-      "version": "3.7.5",
-      "size_kb": 19756,
-      "updated": "2026-12-25",
-      "download_url": "https://drive.usercontent.google.com/download?id=1Ly19onyI9bJzyk7-fUAjH05EcXjZPQlO&export=download&confirm=t",
+      "filename": "EFAOurDaisyBilingual_v3_8_1.zip",
+      "version": "3.8.1",
+      "size_kb": 19763,
+      "updated": "2026-12-29",
+      "download_url": "https://drive.usercontent.google.com/download?id=1P5tbhMNT_nBOLblilYB3Ua0wHjA7sfkc&export=download&confirm=t",
       "folder_url": "https://drive.google.com/drive/folders/1vF6Fk4H_6YUgppnV2RICaH2MALhxZiU3",
       "changelog": {
         "new_features": [
+          "日本語の読み上げで、文に合わない読みをアプリが自動で見つけ、正しい読みで読み直すようにしました。本を作るたびに AI が文を読んで読みを決めるので、知らない言葉にも対応できます（担当者IDの設定が要ります）。",
+          "日本語の読み上げの抑揚（音の高い・低い）を、より自然にしました。「みどり」「かさ」のようにひらがなで書いた言葉も、意味に合った抑揚で読みます。画面の文字は変わりません。",
           "（v3.7.2）書籍情報の「題名（日本語）」に、翻訳後の Word（標準日本語版）の題名に合わせることを書きました。予約確認メールの題名は仮のものなので、違っていてもかまいません。",
           "（v3.7.2）手順1に、ダウンロードしたファイルを入れたフォルダごと選ぶことを書きました（「1つずつ追加」もこれまでどおり使えます）。",
           "（v3.7.2）「絵の説明を AI で整える」のチェックを外すとき、どうなるかを伝えて確かめるようにしました。アプリを開くたびに、チェックは付いた状態に戻ります。",
@@ -105,8 +107,10 @@
           "（v3.6.70）選んだ言語と原稿の言語がちがうとき、変換の前に確認画面を出すようにしました。"
         ],
         "bug_fixes": [
-          "クメール語・ラオス語のくり返し記号（ៗ・ໆ）で、「ថ្ងៃៗ」「ផ្ទួនៗ」などを1回しか読まないことがあったのを直しました。",
-          "日本語の読み上げで、「遠く はなれた」「木の はし」のような語の頭の「は」を「わ」と読むことがあったのを直しました。",
+          "日本語の読み上げで、「声を出そうと」を「しゅっそうと」と読むなど、言葉の取り違えを直しました。",
+          "クメール語の「ទេៗ」を1回しか読まないことがあったのを直しました。",
+          "（v3.7.5）クメール語・ラオス語のくり返し記号（ៗ・ໆ）で、「ថ្ងៃៗ」「ផ្ទួនៗ」などを1回しか読まないことがあったのを直しました。",
+          "（v3.7.5）日本語の読み上げで、「遠く はなれた」「木の はし」のような語の頭の「は」を「わ」と読むことがあったのを直しました。",
           "（v3.7.4）日本語の読み上げで、やさしい日本語版の「上で 説明」「（名前）の 月に」などを、文に合わない読みで読むことがあったのを直しました。",
           "（v3.7.4）日本語の読み上げで、「お兄ちゃん」「お母さま」「少し上の枝」「節に分かれ」などを、文に合わない読みで読むことがあったのを直しました。",
           "（v3.7.3）クメール語の「ៗ」とラオス語の「ໆ」（前の言葉をくり返す記号）を、1回しか読まない不具合を直しました。くり返して読みます。",
@@ -216,7 +220,7 @@
       "filename": "EFAManual_PROD_v3_28.docx",
       "version": "3.28",
       "set_filename": "EFAManual_PROD_Set_v3_28.zip",
-      "set_download_url": "https://drive.usercontent.google.com/download?id=1uyfMSn9xycsbdPwCwElxx8lEJwuJ0Sqp&export=download&confirm=t",
+      "set_download_url": "https://drive.usercontent.google.com/download?id=1Tdk0FmkG8qDdtSO3NuVaKpYFFhdDtePB&export=download&confirm=t",
       "folder_url": "https://drive.google.com/drive/folders/1c6fu1-fAN9OY7-RLYvMuy-0fBE4XlTF4",
       "tts_report": {
         "filename": "TTS_ReportForm_v1_3.docx",
